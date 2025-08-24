@@ -154,12 +154,12 @@ Displace automatically configures:
 
 **Right-sizing Recommendations:**
 ```bash
-# Check cluster resource usage
+# Check cluster resource usage (requires kubectl access)
 kubectl top nodes
 kubectl top pods --all-namespaces
 
-# Scale down during off-hours
-displace cluster scale production --node-count 1
+# Monitor cluster utilization over time
+kubectl get hpa --all-namespaces
 ```
 
 **Spot Instance Usage:**

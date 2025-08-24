@@ -203,7 +203,7 @@ displace provider test <name>       # Test provider connectivity
 
 ### Monitoring
 ```bash
-displace cluster monitor            # Open monitoring dashboard
+kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80  # Access Grafana
 kubectl get pods                    # Check pod status
 kubectl logs <pod-name>             # View application logs
 ```
@@ -229,7 +229,7 @@ Now that you have Displace running locally:
 
 **Local cluster not starting:**
 - Ensure Docker is running: `docker version`
-- Check cluster status: `displace cluster status local`
+- Check cluster status: `displace cluster status displace-local`
 - Restart cluster: `k3d cluster restart displace-local`
 
 **Project deployment fails:**

@@ -41,16 +41,12 @@ If you need to recreate or customize the local cluster:
 
 ```bash
 # Check local cluster status
-displace cluster status local
+displace cluster status displace-local
 
-# Recreate local cluster (if needed)
-displace cluster create local --provider local
-
-# Start existing cluster
-displace cluster start local
-
-# Stop cluster (preserves data)
-displace cluster stop local
+# Note: Local cluster management is handled through k3d directly:
+# k3d cluster start displace-local
+# k3d cluster stop displace-local
+# k3d cluster delete displace-local
 ```
 
 ## Using the Local Provider
@@ -66,7 +62,7 @@ displace provider list
 # Test local provider connectivity
 displace provider test local
 
-# Deploy to local cluster
+# Deploy to local cluster (uses displace-local cluster)
 displace project deploy --cluster local
 ```
 
@@ -101,7 +97,7 @@ displace project deploy --cluster local
    kubectl logs deployment/my-app-wordpress
    
    # Access monitoring
-   kubectl port-forward -n monitoring service/grafana 3000:80
+   kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80
    ```
 
 ## Local Cluster Features
