@@ -1,0 +1,260 @@
+# Quick Start Guide
+
+Get up and running with the Displace CLI in minutes. This guide will walk you through installation, initial setup, and your first deployment.
+
+## Installation
+
+### Prerequisites
+
+- **Operating System**: Linux or macOS (Windows users should use WSL2)
+- **Internet Connection**: Required for downloading tools and templates
+- **Basic Requirements**: `curl`, `jq`, and `tar` (usually pre-installed)
+
+### One-Line Installation (Recommended)
+
+```bash
+curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/install.sh | bash
+```
+
+### Alternative Installation Methods
+
+**Download and run manually:**
+```bash
+wget https://raw.githubusercontent.com/displacetech/displace-cli/main/install.sh
+chmod +x install.sh
+./install.sh
+```
+
+**Install specific version:**
+```bash
+./install.sh --version v1.0.0
+```
+
+**Install to user directory (no sudo required):**
+```bash
+./install.sh --user
+```
+
+### Verify Installation
+
+```bash
+# Check version and build info
+displace version
+
+# Check system status
+displace status
+```
+
+## Initial Setup
+
+After installation, run the setup command to configure your local environment:
+
+```bash
+displace install
+```
+
+This will:
+1. Create the `~/.displace` configuration directory
+2. Install required development tools (Docker, kubectl, Helm, etc.)
+3. Set up a local k3d Kubernetes cluster
+4. Install monitoring stack (Prometheus, Grafana, Loki)
+5. Download initial templates
+
+### Setup Options
+
+```bash
+# Skip automatic tool installation
+displace install --skip-tools
+
+# Skip local cluster creation
+displace install --skip-cluster
+
+# Custom template repository
+displace install --repo-base https://your-template-server.com
+```
+
+## Your First Project
+
+### 1. Initialize a Project
+
+Create a new project using a template:
+
+```bash
+# Create project directory
+mkdir my-wordpress-site && cd my-wordpress-site
+
+# Initialize with WordPress template
+displace project init wordpress
+```
+
+This creates a complete WordPress deployment with:
+- WordPress application
+- MariaDB database
+- Ingress configuration
+- Persistent storage
+- Security configurations
+
+### 2. Deploy Locally
+
+Deploy your project to the local development cluster:
+
+```bash
+# Deploy to local k3d cluster (always free)
+displace project deploy --cluster local
+```
+
+### 3. Access Your Application
+
+```bash
+# Get project information and URLs
+displace project info
+
+# Port forward to access locally
+kubectl port-forward service/my-wordpress-site-wordpress 8080:80
+```
+
+Visit http://localhost:8080 to see your WordPress site.
+
+### 4. Monitor Your Deployment
+
+Access the built-in monitoring stack:
+
+```bash
+# Open Grafana dashboard
+kubectl port-forward -n monitoring service/grafana 3000:80
+```
+
+Visit http://localhost:3000 (admin/admin) to view metrics and logs.
+
+## Authentication (Optional for Free Local Use)
+
+For production deployments and advanced features, authenticate with your Displace account:
+
+```bash
+# Login with your API key
+displace auth login
+
+# Check authentication status
+displace auth status
+```
+
+> **Note**: Local development is always free. Authentication is only required for:
+> - Cloud provider integrations
+> - Advanced project templates
+> - Team collaboration features
+
+Visit [displace.tech](https://displace.tech) to create an account and get your API key.
+
+## Cloud Provider Setup (Paid Plans)
+
+To deploy to cloud providers, first configure them:
+
+### AWS Example
+
+```bash
+# Configure AWS provider
+displace provider add --name aws-prod --type aws
+# Follow prompts for region, access keys, etc.
+
+# Create production cluster
+displace cluster create production --provider aws-prod
+
+# Deploy your project to production
+displace project deploy --cluster production
+```
+
+## Available Templates
+
+List all available project templates:
+
+```bash
+displace template list
+```
+
+Common templates include:
+- **wordpress** - Complete WordPress site with database
+- **static-site** - Static website deployment
+- **api** - REST API service template
+- **microservices** - Microservices architecture
+
+## Common Commands
+
+### Project Management
+```bash
+displace project init <template>     # Initialize new project
+displace project deploy              # Deploy to cluster
+displace project info                # Show project details
+displace project destroy            # Remove deployment
+```
+
+### Cluster Management
+```bash
+displace cluster list               # List all clusters
+displace cluster status <name>      # Check cluster health
+displace cluster kubeconfig <name>  # Configure kubectl access
+```
+
+### Provider Management
+```bash
+displace provider list              # List configured providers
+displace provider add               # Add new provider
+displace provider test <name>       # Test provider connectivity
+```
+
+### Monitoring
+```bash
+displace cluster monitor            # Open monitoring dashboard
+kubectl get pods                    # Check pod status
+kubectl logs <pod-name>             # View application logs
+```
+
+## Next Steps
+
+Now that you have Displace running locally:
+
+1. **Explore Templates**: Try different project templates to understand capabilities
+2. **Learn Providers**: Read about [Local Providers](Local-Providers) and [Cloud Providers](Cloud-Providers)
+3. **Customize Applications**: Modify the generated Kubernetes manifests for your needs
+4. **Set Up Monitoring**: Explore Grafana dashboards for observability
+5. **Deploy to Production**: Configure cloud providers for production deployments
+
+## Troubleshooting
+
+### Common Issues
+
+**Installation fails:**
+- Ensure you have internet connectivity
+- Check that `curl`, `jq`, and `tar` are installed
+- Try manual installation or user directory installation
+
+**Local cluster not starting:**
+- Ensure Docker is running: `docker version`
+- Check cluster status: `displace cluster status local`
+- Restart cluster: `k3d cluster restart displace-local`
+
+**Project deployment fails:**
+- Check cluster status first
+- Verify project configuration: `displace project info`
+- Check pod logs: `kubectl get pods` and `kubectl logs <pod-name>`
+
+### Getting Help
+
+```bash
+# Show command help
+displace <command> --help
+
+# Check system status
+displace status
+
+# Enable verbose output
+displace <command> --verbose
+```
+
+**Community Support:**
+- **Documentation**: This wiki
+- **Issues**: [GitHub Issues](https://github.com/DisplaceTech/displace-cli/issues)
+- **Email**: info@displace.tech
+
+---
+
+**Next**: Learn about [Local Providers](Local-Providers) for development or [Cloud Providers](Cloud-Providers) for production deployments.

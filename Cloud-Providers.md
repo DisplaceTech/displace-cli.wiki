@@ -1,0 +1,366 @@
+# Cloud Providers
+
+Cloud providers enable you to deploy and manage Kubernetes clusters in production environments across multiple cloud platforms. Displace abstracts the complexity of each cloud provider while giving you the flexibility to leverage their unique features.
+
+> **Note**: Cloud provider features require a paid plan. Visit [displace.tech](https://displace.tech) for subscription options. Local development is always free.
+
+## Overview
+
+Displace supports multiple cloud providers with a unified interface:
+
+- **AWS** - Amazon Elastic Kubernetes Service (EKS) ✅ **Available**
+- **Google Cloud Platform** - Google Kubernetes Engine (GKE) 🚧 **Coming Soon**
+- **Microsoft Azure** - Azure Kubernetes Service (AKS) 🚧 **Coming Soon**  
+- **DigitalOcean** - DigitalOcean Kubernetes 🚧 **Coming Soon**
+
+Each provider offers:
+- Managed Kubernetes clusters
+- Integrated monitoring and logging
+- Auto-scaling capabilities
+- Security best practices
+- Load balancing and ingress
+- Persistent storage solutions
+
+## AWS Provider ✅
+
+Amazon Web Services (AWS) integration provides production-ready EKS clusters with full AWS ecosystem integration.
+
+### Prerequisites
+
+- **AWS Account**: Active AWS account with appropriate permissions
+- **AWS CLI**: Configured with access keys or IAM roles
+- **IAM Permissions**: Required permissions for EKS, VPC, EC2, and related services
+- **Displace Subscription**: Required for AWS provider features
+
+### AWS IAM Permissions
+
+Your AWS credentials need the following permissions:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "eks:*",
+        "ec2:*",
+        "iam:*",
+        "autoscaling:*",
+        "elasticloadbalancing:*",
+        "cloudformation:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+### Setup AWS Provider
+
+1. **Add AWS Provider**
+   ```bash
+   displace provider add --name aws-prod --type aws
+   ```
+
+2. **Follow Interactive Setup**
+   ```
+   AWS Region (default: us-east-1): us-west-2
+   AWS Access Key ID: AKIA...
+   AWS Secret Access Key: ************
+   ```
+
+3. **Test Provider Configuration**
+   ```bash
+   displace provider test aws-prod
+   ```
+
+### Create AWS Cluster
+
+```bash
+# Create production EKS cluster
+displace cluster create production \
+  --provider aws-prod \
+  --node-count 3 \
+  --node-type m5.large \
+  --region us-west-2
+
+# List clusters
+displace cluster list
+
+# Check cluster status
+displace cluster status production
+```
+
+### AWS Cluster Features
+
+**Managed Control Plane**
+- Fully managed Kubernetes control plane
+- Multi-AZ deployment for high availability
+- Automatic security patching and updates
+
+**Worker Nodes**
+- EC2 instances with Auto Scaling Groups
+- Managed node groups with automatic AMI updates
+- Spot instance support for cost optimization
+
+**Networking**
+- VPC with public and private subnets
+- Application Load Balancer integration
+- Security groups with least-privilege access
+
+**Storage**
+- EBS CSI driver for persistent volumes
+- Multiple storage classes (gp3, io1, etc.)
+- Automatic volume encryption
+
+**Security**
+- IAM roles for service accounts (IRSA)
+- AWS security groups and NACLs
+- Pod Security Standards enforcement
+
+### AWS Configuration Options
+
+```bash
+# Custom VPC and subnets
+displace cluster create production \
+  --provider aws-prod \
+  --vpc-id vpc-12345678 \
+  --subnet-ids subnet-12345,subnet-67890
+
+# Spot instances for cost savings
+displace cluster create staging \
+  --provider aws-prod \
+  --node-type m5.large \
+  --spot-instances \
+  --max-spot-price 0.10
+
+# Custom Kubernetes version
+displace cluster create production \
+  --provider aws-prod \
+  --k8s-version 1.28
+```
+
+### AWS Monitoring Integration
+
+Displace automatically configures:
+
+- **CloudWatch Container Insights**: Pod and cluster metrics
+- **AWS Load Balancer Controller**: ALB/NLB integration
+- **EBS CSI Driver**: Persistent volume management
+- **Cluster Autoscaler**: Automatic node scaling
+
+### AWS Cost Optimization
+
+**Right-sizing Recommendations:**
+```bash
+# Check cluster resource usage
+kubectl top nodes
+kubectl top pods --all-namespaces
+
+# Scale down during off-hours
+displace cluster scale production --node-count 1
+```
+
+**Spot Instance Usage:**
+- Use spot instances for development/testing
+- Mix spot and on-demand for production resilience
+- Configure appropriate interruption handling
+
+## Google Cloud Platform 🚧
+
+> **Status**: Coming Soon
+> 
+> Google Kubernetes Engine (GKE) support is in development. Expected features:
+
+**Planned Features:**
+- Autopilot and Standard GKE clusters  
+- Google Cloud IAM integration
+- Cloud Load Balancing integration
+- Persistent Disk CSI driver
+- Workload Identity for security
+- Cloud Monitoring and Logging
+
+**Estimated Availability**: Q2 2025
+
+To express interest or get updates on GCP support:
+- Contact us at [info@displace.tech](mailto:info@displace.tech)
+- Follow our [GitHub repository](https://github.com/DisplaceTech/displace-cli) for updates
+
+## Microsoft Azure 🚧
+
+> **Status**: Coming Soon
+>
+> Azure Kubernetes Service (AKS) support is in development. Expected features:
+
+**Planned Features:**
+- AKS cluster provisioning
+- Azure Active Directory integration
+- Azure Load Balancer integration
+- Azure Disk and File CSI drivers
+- Azure Monitor for containers
+- Pod Identity and RBAC integration
+
+**Estimated Availability**: Q3 2025
+
+To express interest or get updates on Azure support:
+- Contact us at [info@displace.tech](mailto:info@displace.tech)
+- Follow our [GitHub repository](https://github.com/DisplaceTech/displace-cli) for updates
+
+## DigitalOcean 🚧
+
+> **Status**: Coming Soon
+>
+> DigitalOcean Kubernetes (DOKS) support is in development. Expected features:
+
+**Planned Features:**
+- DOKS cluster provisioning
+- DigitalOcean Load Balancer integration
+- Block Storage CSI driver
+- DigitalOcean monitoring integration
+- Flexible Droplet configurations
+- Cost-effective cluster management
+
+**Estimated Availability**: Q2 2025
+
+To express interest or get updates on DigitalOcean support:
+- Contact us at [info@displace.tech](mailto:info@displace.tech)
+- Follow our [GitHub repository](https://github.com/DisplaceTech/displace-cli) for updates
+
+## Provider Management
+
+### General Commands
+
+These commands work with all cloud providers:
+
+```bash
+# List all configured providers
+displace provider list
+
+# Show provider details
+displace provider info <provider-name>
+
+# Test provider connectivity
+displace provider test <provider-name>
+
+# Update provider configuration
+displace provider configure <provider-name>
+
+# Remove provider configuration
+displace provider remove <provider-name>
+```
+
+### Authentication Management
+
+```bash
+# Login to Displace for provider access
+displace auth login
+
+# Check subscription status
+displace auth status
+
+# View available providers for your plan
+displace auth entitlements
+```
+
+## Multi-Cloud Deployments
+
+Deploy the same application across multiple cloud providers:
+
+```bash
+# Deploy to AWS
+displace project deploy --cluster aws-production
+
+# Deploy to GCP (when available)
+displace project deploy --cluster gcp-production
+
+# Deploy to Azure (when available)  
+displace project deploy --cluster azure-production
+```
+
+## Best Practices
+
+### Security
+
+1. **Use IAM roles and service accounts** instead of API keys when possible
+2. **Enable cluster logging and monitoring** for all clusters
+3. **Implement network policies** to restrict pod communication
+4. **Regular security updates** for nodes and cluster components
+5. **Use secrets management** for sensitive configuration data
+
+### High Availability
+
+1. **Multi-AZ deployments** for production workloads
+2. **Cluster autoscaling** for handling traffic spikes
+3. **Pod disruption budgets** for graceful updates
+4. **Health checks** and readiness probes for all applications
+5. **Backup strategies** for persistent data
+
+### Cost Management
+
+1. **Right-size resources** based on actual usage
+2. **Use spot instances** for non-critical workloads  
+3. **Implement cluster autoscaling** to match demand
+4. **Regular cleanup** of unused resources
+5. **Monitor costs** and set up billing alerts
+
+### Operations
+
+1. **Infrastructure as Code** - All cluster configs are versioned
+2. **Blue-green deployments** for zero-downtime updates
+3. **Centralized logging** across all clusters
+4. **Monitoring and alerting** for cluster health
+5. **Disaster recovery** plans and regular testing
+
+## Troubleshooting
+
+### Common Issues
+
+**Provider authentication fails:**
+```bash
+# Check provider configuration
+displace provider test <provider-name>
+
+# Verify cloud CLI access
+aws sts get-caller-identity  # For AWS
+gcloud auth list             # For GCP (when available)
+az account show              # For Azure (when available)
+```
+
+**Cluster creation fails:**
+```bash
+# Check provider permissions
+displace provider audit <provider-name>
+
+# View detailed logs
+displace cluster create --verbose <cluster-name>
+
+# Check cloud provider limits
+# (varies by provider)
+```
+
+**Connectivity issues:**
+```bash
+# Verify kubeconfig
+kubectl get nodes
+
+# Check cluster networking
+kubectl get pods -n kube-system
+
+# Test cluster connectivity
+displace cluster status <cluster-name>
+```
+
+### Getting Help
+
+- **Documentation**: This wiki and provider-specific guides
+- **Support**: Email [support@displace.tech](mailto:support@displace.tech)
+- **Community**: [GitHub Discussions](https://github.com/DisplaceTech/displace-cli/discussions)
+- **Issues**: [GitHub Issues](https://github.com/DisplaceTech/displace-cli/issues)
+
+---
+
+**Related Documentation:**
+- [Quick Start Guide](Quick-Start) - Getting started with cloud deployments
+- [Local Providers](Local-Providers) - Development environment setup
+- [Application Templates](Templates) - Deploy applications to cloud clusters

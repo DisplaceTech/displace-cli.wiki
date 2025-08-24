@@ -1,1 +1,94 @@
-Welcome to the displace-cli wiki!
+# Displace CLI Documentation
+
+Welcome to the Displace CLI – a powerful infrastructure management tool that simplifies Kubernetes deployments across any cloud provider or bare metal environment.
+
+## What is Displace?
+
+Displace is a modern CLI tool designed to **automate Kubernetes deployments and make infrastructure management simple**. Whether you're deploying to AWS, GCP, Azure, or your own bare metal servers, Displace provides a unified experience with powerful features for modern infrastructure.
+
+### Key Features
+
+- **🌐 Multi-Cloud Support**: Deploy to AWS, GCP, Azure, or any other cloud provider with the same command
+- **🔧 Bare Metal Ready**: Run on your own hardware with the same experience as cloud environments
+- **🚀 GitOps Integration**: Connect your Git repositories for continuous deployment workflows
+- **📊 Robust Monitoring**: Built-in metrics, logging, and alerting for complete observability
+- **🔒 Security First**: Role-based access control and automated security scanning
+- **⚡ Powerful CLI**: Accomplish complex tasks with simple, intuitive commands
+
+## Core Commands
+
+The Displace CLI is organized into several main command groups:
+
+- **`displace auth`** - Authentication and API key management
+- **`displace provider`** - Cloud provider configuration and management
+- **`displace cluster`** - Kubernetes cluster lifecycle management
+- **`displace project`** - Application project deployment and management
+- **`displace config`** - CLI configuration management
+
+## Quick Example
+
+```bash
+# Initialize a new AWS provider
+$ displace provider init aws aws-production
+
+# Create a Kubernetes cluster
+$ displace cluster create production --provider aws-production
+
+# Create your application from a template (i.e. WordPress)
+$ diplace project init wordpress
+
+# Deploy your application
+$ displace project deploy --cluster production
+
+# Monitor your cluster
+$ displace cluster monitor --cluster production
+```
+
+## Getting Started
+
+### Free Local Development
+
+Local development with Displace is **always free**. You can:
+
+- Set up local Kubernetes clusters with [k3d](https://k3d.io/stable/)
+- Deploy applications locally
+- Test your configurations
+- Learn the Displace workflow
+
+Get started with our [Quick Start Guide](Quick-Start).
+
+### Paid Plans for Production
+
+For production deployments with cloud providers and advanced project templates, visit [displace.tech](https://displace.tech) to explore our paid plans that include:
+
+- Multi-cloud provider integrations
+- Advanced project templates
+- Priority support
+- Team collaboration features
+
+## Documentation Structure
+
+### Core Concepts
+- [Quick Start Guide](Quick-Start) - Installation and getting started
+- [Providers](Providers) - Infrastructure provider management
+  - [Local Providers](Local-Providers) - Local development with k3d
+  - [Cloud Providers](Cloud-Providers) - AWS, GCP, Azure, and DigitalOcean
+- [Application Templates](Templates) - Pre-built application deployments
+  - [WordPress Template](WordPress-Template) - Complete WordPress deployment
+
+### Advanced Topics
+- Authentication and API Keys
+- Project Configuration
+- Monitoring and Observability
+- Security and Best Practices
+
+## Community and Support
+
+- **GitHub**: [DisplaceTech/displace-cli](https://github.com/DisplaceTech/displace-cli)
+- **Issues**: Report bugs and request features on GitHub
+- **Documentation**: This wiki contains comprehensive guides and references
+- **Support**: Contact [support@displace.tech](mailto:support@displace.tech) for assistance
+
+---
+
+*Displace CLI - Infrastructure Management, Simplified*
