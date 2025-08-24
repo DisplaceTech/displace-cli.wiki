@@ -153,8 +153,8 @@ To deploy to cloud providers, first configure them:
 
 ```bash
 # Configure AWS provider
-displace provider add --name aws-prod --type aws
-# Follow prompts for region, access keys, etc.
+displace provider aws configure
+# Follow prompts for region and AWS profile
 
 # Create production cluster
 displace cluster create production --provider aws-prod
@@ -197,7 +197,7 @@ displace cluster kubeconfig <name>  # Configure kubectl access
 ### Provider Management
 ```bash
 displace provider list              # List configured providers
-displace provider add               # Add new provider
+displace provider aws configure     # Configure AWS provider
 displace provider test <name>       # Test provider connectivity
 ```
 

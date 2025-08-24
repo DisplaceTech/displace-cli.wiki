@@ -146,12 +146,6 @@ displace template list
 
 # Show template details
 displace template info wordpress
-
-# Search templates by keyword
-displace template search cms
-
-# Show template versions
-displace template versions wordpress
 ```
 
 ### Generated Project Structure
@@ -226,14 +220,11 @@ Submit templates to the community:
 ### Updating Templates
 
 ```bash
-# Update template cache
-displace template update
+# List available templates
+displace template list
 
-# Update specific template
-displace template update wordpress
-
-# Check for template updates
-displace template check-updates
+# Get template information
+displace template info <template-name>
 ```
 
 ### Template Caching
@@ -249,12 +240,8 @@ Templates are cached locally for performance:
 For private or enterprise templates:
 
 ```bash
-# Configure private template repository
-displace template repo add --name company-internal \
-  --url https://templates.company.com
-
-# Use private template
-displace project init company-internal/custom-app
+# Note: Private template repositories are configured via Displace account
+# Visit https://displace.tech to set up enterprise template access
 ```
 
 ## Security Considerations
@@ -292,11 +279,11 @@ All templates include:
 
 **Template not found:**
 ```bash
-# Update template cache
-displace template update
-
-# List available templates
+# List available templates  
 displace template list
+
+# Get template information
+displace template info <template-name>
 
 # Check internet connectivity for remote templates
 curl -I https://templates.displace.tech
@@ -329,16 +316,11 @@ displace project info
 ### Template Validation
 
 ```bash
-# Validate template structure
-displace template validate <template-name>
+# Get template information and validation
+displace template info <template-name>
 
-# Test template generation
-displace template test <template-name> \
-  --variable ProjectName=test \
-  --variable DatabaseType=mysql
-
-# Check template dependencies
-displace template deps <template-name>
+# Templates are validated during project initialization
+displace project init <template-name>
 ```
 
 ---

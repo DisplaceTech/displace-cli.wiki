@@ -235,21 +235,20 @@ Your AWS credentials need the following permissions. Create a custom IAM policy 
 
 ### Setup AWS Provider
 
-1. **Add AWS Provider**
+1. **Configure AWS Provider**
    ```bash
-   displace provider add --name aws-prod --type aws
+   displace provider aws configure
    ```
 
 2. **Follow Interactive Setup**
-   ```
-   AWS Region (default: us-east-1): us-west-2
-   AWS Access Key ID: AKIA...
-   AWS Secret Access Key: ************
-   ```
+   The command will prompt you for:
+   - AWS Region (default: us-east-1)
+   - AWS profile to use (default: default)
+   - The command uses your existing AWS CLI configuration
 
 3. **Test Provider Configuration**
    ```bash
-   displace provider test aws-prod
+   displace provider test aws
    ```
 
 ### Create AWS Cluster
@@ -414,17 +413,14 @@ These commands work with all cloud providers:
 # List all configured providers
 displace provider list
 
-# Show provider details
-displace provider info <provider-name>
-
-# Test provider connectivity
+# Test provider connectivity  
 displace provider test <provider-name>
 
-# Update provider configuration
-displace provider configure <provider-name>
-
-# Remove provider configuration
-displace provider remove <provider-name>
+# Configure AWS provider
+displace provider aws configure
+displace provider aws audit    # Check AWS configuration
+displace provider aws edit     # Edit AWS configuration
+displace provider aws policy   # Show required IAM policy
 ```
 
 ### Authentication Management
@@ -506,8 +502,8 @@ az account show              # For Azure (when available)
 
 **Cluster creation fails:**
 ```bash
-# Check provider permissions
-displace provider audit <provider-name>
+# Check AWS provider configuration
+displace provider aws audit
 
 # View detailed logs
 displace cluster create --verbose <cluster-name>
