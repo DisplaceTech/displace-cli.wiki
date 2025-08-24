@@ -60,19 +60,6 @@ This will:
 4. Install monitoring stack (Prometheus, Grafana, Loki)
 5. Download initial templates
 
-### Setup Options
-
-```bash
-# Skip automatic tool installation
-displace install --skip-tools
-
-# Skip local cluster creation
-displace install --skip-cluster
-
-# Custom template repository
-displace install --repo-base https://your-template-server.com
-```
-
 ## Your First Project
 
 ### 1. Initialize a Project
@@ -100,7 +87,7 @@ Deploy your project to the local development cluster:
 
 ```bash
 # Deploy to local k3d cluster (always free)
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 ```
 
 ### 3. Access Your Application
@@ -113,7 +100,7 @@ displace project info
 kubectl port-forward service/my-wordpress-site-wordpress 8080:80
 ```
 
-Visit http://localhost:8080 to see your WordPress site.
+Visit http://wordpress.local.displace.tech:8080 to see your WordPress site.
 
 ### 4. Monitor Your Deployment
 
@@ -124,7 +111,7 @@ Access the built-in monitoring stack:
 kubectl port-forward -n monitoring service/grafana 3000:80
 ```
 
-Visit http://localhost:3000 (admin/admin) to view metrics and logs.
+Visit http://prometheus.local.displace.tech:3000 (admin/admin) to view metrics and logs.
 
 ## Authentication (Optional for Free Local Use)
 
