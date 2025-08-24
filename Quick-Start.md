@@ -87,7 +87,7 @@ Deploy your project to the local development cluster:
 
 ```bash
 # Deploy to local k3d cluster (always free)
-displace project deploy --cluster displace-local
+displace project deploy --cluster local
 ```
 
 ### 3. Access Your Application
@@ -96,11 +96,14 @@ displace project deploy --cluster displace-local
 # Get project information and URLs
 displace project info
 
-# Port forward to access locally
+# Access via ingress (automatic)
+echo "Visit http://my-wordpress-site.local.displace.tech"
+
+# Or port forward for direct access if needed
 kubectl port-forward service/my-wordpress-site-wordpress 8080:80
 ```
 
-Visit http://wordpress.local.displace.tech:8080 to see your WordPress site.
+Visit http://my-wordpress-site.local.displace.tech to see your WordPress site.
 
 ### 4. Monitor Your Deployment
 
@@ -108,10 +111,10 @@ Access the built-in monitoring stack:
 
 ```bash
 # Open Grafana dashboard
-kubectl port-forward -n monitoring service/grafana 3000:80
+kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80
 ```
 
-Visit http://prometheus.local.displace.tech:3000 (admin/admin) to view metrics and logs.
+Visit http://grafana.local.displace.tech:3000 (admin/admin) to view metrics and logs.
 
 ## Authentication (Optional for Free Local Use)
 

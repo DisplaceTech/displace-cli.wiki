@@ -234,11 +234,9 @@ resources:
 ### Custom Domain Configuration
 
 **Local Development**:
-```bash
-# Add to /etc/hosts
-127.0.0.1 wordpress.local
-127.0.0.1 my-custom-domain.local
-```
+Applications are automatically accessible via wildcard DNS:
+- `http://wordpress.local.displace.tech`
+- `http://my-custom-domain.local.displace.tech`
 
 **Production Deployment**:
 ```yaml
@@ -268,7 +266,8 @@ displace project deploy --cluster local
 # Port forward for direct access
 kubectl port-forward service/wordpress-service 8080:80
 
-# Access site at http://localhost:8080
+# Access site at http://my-wordpress-site.local.displace.tech
+# Or via port forward at http://localhost:8080
 ```
 
 ### Production Deployment
@@ -289,7 +288,8 @@ displace project deploy --cluster production
 ### Initial Setup
 
 1. **Access WordPress**:
-   - Local: http://localhost:8080 (with port forwarding)
+   - Local: http://my-wordpress-site.local.displace.tech (automatic)
+   - Local via port forward: http://localhost:8080
    - Production: http://your-configured-domain.com
 
 2. **Admin Credentials**:
@@ -306,7 +306,9 @@ displace project deploy --cluster production
 
 ### WordPress Admin
 
-**Admin Panel**: `http://your-site.com/wp-admin/`
+**Admin Panel**: 
+- Local: `http://my-wordpress-site.local.displace.tech/wp-admin/`
+- Production: `http://your-site.com/wp-admin/`
 
 **Database Access** (if needed):
 ```bash

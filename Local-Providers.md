@@ -107,15 +107,14 @@ displace project deploy --cluster local
 The local cluster includes an ingress controller that allows you to access applications via hostnames:
 
 ```bash
-# Applications can be accessed via ingress
-curl -H "Host: myapp.local" http://localhost
+# Applications can be accessed via ingress automatically
+curl http://myapp.local.displace.tech
 ```
 
-To use custom hostnames, add them to your `/etc/hosts`:
-```
-127.0.0.1 myapp.local
-127.0.0.1 wordpress.local
-```
+Applications are automatically accessible via the wildcard DNS:
+- `http://myapp.local.displace.tech`
+- `http://wordpress.local.displace.tech`
+- `http://<your-app-name>.local.displace.tech`
 
 ### Persistent Storage
 
@@ -128,10 +127,10 @@ Local clusters support persistent volumes:
 
 ### Load Balancer Simulation
 
-k3d includes a load balancer that maps to localhost:
+k3d includes a load balancer with wildcard DNS support:
 
-- **HTTP**: Port 80 maps to localhost:80
-- **HTTPS**: Port 443 maps to localhost:443
+- **HTTP**: Port 80 accessible via `*.local.displace.tech`
+- **HTTPS**: Port 443 accessible via `https://*.local.displace.tech`
 - **Custom Ports**: Additional ports can be mapped as needed
 
 ## Monitoring Stack
