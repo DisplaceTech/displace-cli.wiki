@@ -423,17 +423,14 @@ displace provider aws edit     # Edit AWS configuration
 displace provider aws policy   # Show required IAM policy
 ```
 
-### Authentication Management
+### Authentication and Subscription Management
 
 ```bash
 # Login to Displace for provider access
 displace auth login
 
-# Check subscription status
+# Check subscription status and tier
 displace auth status
-
-# View available providers for your plan
-displace auth entitlements
 ```
 
 ## Multi-Cloud Deployments

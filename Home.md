@@ -57,9 +57,9 @@ Local development with Displace is **always free**. You can:
 
 Get started with our [Quick Start Guide](Quick-Start).
 
-### Paid Plans for Production
+### Paid Plans for Cloud Deployments
 
-For production deployments with cloud providers and advanced project templates, visit [displace.tech](https://displace.tech) to explore our paid plans that include:
+For deployments with cloud providers and advanced project templates, visit [displace.tech](https://displace.tech) to explore our paid plans that include:
 
 - Multi-cloud provider integrations
 - Advanced project templates

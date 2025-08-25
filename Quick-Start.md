@@ -118,31 +118,39 @@ Visit http://grafana.local.displace.tech:3000 (admin/admin) to view metrics and 
 
 ## Authentication (Optional for Free Local Use)
 
-For production deployments and advanced features, authenticate with your Displace account:
+For cloud deployments and advanced features, authenticate with your Displace account:
 
 ```bash
 # Login with your API key
 displace auth login
 
-# Check authentication status
+# Check subscription status and tier
 displace auth status
 ```
 
-> **Note**: Local development is always free. Authentication is only required for:
-> - Cloud provider integrations
-> - Advanced project templates
-> - Team collaboration features
+### Subscription Tier Features
 
-Visit [displace.tech](https://displace.tech) to create an account and get your API key.
+| Feature | Free | Hobbyist ($9/mo) | Maker ($29/mo) | Founder's Circle ($99/mo) |
+|---------|------|------------------|----------------|---------------------------|
+| **Local Development** | ✅ Full | ✅ Full | ✅ Full | ✅ Full |
+| **AWS Provider** | ❌ No | ✅ Limited* | ✅ 2 Providers | ✅ Unlimited |
+| **Core Templates** | ✅ All | ✅ All | ✅ All | ✅ All |
+| **Specialized Templates** | ❌ No | ✅ Limited | ✅ All | ✅ All |
+| **Enterprise Templates** | ❌ No | ❌ No | ✅ All | ✅ All |
+| **Team Features** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
+| **Support** | Community | Community | Email/Chat | Priority |
 
-## Cloud Provider Setup (Paid Plans)
+Visit [displace.tech](https://displace.tech) to create an account and choose your subscription tier.
 
-To deploy to cloud providers, first configure them:
+## Cloud Provider Setup (Requires Subscription)
 
-### AWS Example
+### AWS Example (Hobbyist+ Required)
 
 ```bash
-# Configure AWS provider
+# Authenticate with Displace first
+displace auth login
+
+# Configure AWS provider (requires paid subscription)
 displace provider aws configure
 # Follow prompts for region and AWS profile
 
