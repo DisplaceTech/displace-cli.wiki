@@ -20,7 +20,7 @@ Each template includes:
 
 ```
 template/
-├── template.yaml           # Template metadata and variables
+├── template.yaml          # Template metadata and variables
 ├── README.md.tmpl         # Project documentation template  
 ├── .gitignore.tmpl        # Git ignore rules
 ├── .credentials.tmpl      # Credential file template (git-ignored)
@@ -154,7 +154,7 @@ After initialization, you'll have:
 
 ```
 my-project/
-├── README.md              # Project documentation
+├── README.md             # Project documentation
 ├── .gitignore            # Git ignore rules
 ├── .credentials          # Credential file (git-ignored)
 ├── displace.yaml         # Project configuration
@@ -327,8 +327,6 @@ displace project init <template-name>
 
 **Specialized Template Documentation:**
 - [WordPress Template](WordPress-Template) - Complete WordPress deployment guide
-- Custom Templates Guide - Creating and sharing templates
-- Enterprise Templates - Private template repositories
 
 **Related Documentation:**
 - [Quick Start Guide](Quick-Start) - Getting started with templates
