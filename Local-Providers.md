@@ -18,7 +18,7 @@ Displace automatically configures a `local` provider that cannot be removed. Thi
 
 - Uses k3d to create a cluster named `displace-local`
 - Includes ingress controller for local access
-- Comes with monitoring stack (Prometheus, Grafana, Loki)
+- Comes with monitoring stack (Prometheus, Grafana, Alertmanager)
 - Maps to localhost ports for easy access
 
 ## Installation and Setup
@@ -32,7 +32,7 @@ displace install
 This creates:
 - Local k3d cluster named `displace-local`
 - Kubernetes context configured in `~/.kube/config`
-- Monitoring stack with Grafana, Prometheus, and Loki
+- Monitoring stack with Grafana, Prometheus, and Alertmanager
 - Ingress controller for local application access
 
 ### Manual Local Cluster Setup
@@ -157,11 +157,14 @@ kubectl port-forward -n monitoring service/prometheus-server 9090:80
 # Visit http://prometheus.local.displace.tech:9090
 ```
 
-### Loki Logs
+### Application Logs
 ```bash
-# Access Loki for log aggregation
-kubectl port-forward -n monitoring service/loki 3100:3100
-# Visit http://loki.local.displace.tech:3100
+# View logs directly from pods/deployments
+kubectl logs deployment/<deployment-name>
+kubectl logs -f pod/<pod-name>
+
+# View logs in Grafana
+# Grafana includes basic log viewing capabilities
 ```
 
 ## Configuration
