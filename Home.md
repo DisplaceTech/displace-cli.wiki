@@ -12,7 +12,7 @@ Displace is a modern CLI tool designed to **automate Kubernetes deployments and 
 - **🔧 Bare Metal Ready**: Run on your own hardware with the same experience as cloud environments
 - **🚀 GitOps Integration**: Connect your Git repositories for continuous deployment workflows
 - **📊 Robust Monitoring**: Built-in metrics, logging, and alerting for complete observability
-- **🔒 Security First**: Role-based access control and automated security scanning
+- **🔒 Security First**: Role-based access control, Cloudflare Tunnel integration, and automated security scanning
 - **⚡ Powerful CLI**: Accomplish complex tasks with simple, intuitive commands
 
 ## Core Commands
@@ -75,6 +75,10 @@ For deployments with cloud providers and advanced project templates, visit [disp
   - [Cloud Providers](Cloud-Providers) - AWS, GCP, Azure, and DigitalOcean
 - [Application Templates](Templates) - Pre-built application deployments
   - [WordPress Template](WordPress-Template) - Complete WordPress deployment
+
+### Infrastructure & Security
+- [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure
+- [Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ### Advanced Topics
 - Authentication and API Keys

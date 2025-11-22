@@ -16,6 +16,7 @@ Displace supports multiple cloud providers with a unified interface:
 Each provider offers:
 - Managed Kubernetes clusters
 - Integrated monitoring and logging
+- Cloudflare Tunnel for secure ingress
 - Auto-scaling capabilities
 - Security best practices
 - Load balancing and ingress
@@ -321,6 +322,13 @@ displace cluster create production \
 
 Displace automatically configures:
 
+**Built-in Stack:**
+- **Prometheus**: Metrics collection and storage
+- **Grafana**: Visualization dashboards
+- **Alertmanager**: Alert routing and notification
+- **Cloudflare Tunnel**: Secure ingress (see [Cloudflare Tunnel](Cloudflare-Tunnel) guide)
+
+**AWS-Specific Integrations:**
 - **CloudWatch Container Insights**: Pod and cluster metrics
 - **AWS Load Balancer Controller**: ALB/NLB integration
 - **EBS CSI Driver**: Persistent volume management

@@ -58,7 +58,8 @@ This will:
 2. Install required development tools (Docker, kubectl, Helm, etc.)
 3. Set up a local k3d Kubernetes cluster
 4. Install monitoring stack (Prometheus, Grafana, Alertmanager)
-5. Download initial templates
+5. Install Cloudflare Tunnel for secure ingress
+6. Download initial templates
 
 ## Your First Project
 
