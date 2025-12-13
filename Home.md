@@ -74,7 +74,9 @@ For deployments with cloud providers and advanced project templates, visit [disp
   - [Local Providers](Local-Providers) - Local development with k3d
   - [Cloud Providers](Cloud-Providers) - AWS, GCP, Azure, and DigitalOcean
 - [Application Templates](Templates) - Pre-built application deployments
+  - [Static Site Template](Static-Site-Template) - High-performance static hosting
   - [WordPress Template](WordPress-Template) - Complete WordPress deployment
+  - [Laravel Template](Laravel-Template) - PHP application framework (coming soon)
 
 ### Infrastructure & Security
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure

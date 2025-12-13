@@ -273,8 +273,8 @@ kubectl port-forward service/wordpress-service 8080:80
 ### Production Deployment
 
 ```bash
-# Configure production cluster
-displace cluster create production --provider aws-prod
+# Create production cluster
+displace cluster create production --provider aws
 
 # Deploy to production
 displace project deploy --cluster production

@@ -57,6 +57,20 @@ All templates include:
 
 ### Core Templates
 
+#### Static Site - High-Performance Static Hosting
+**Template ID**: `static`
+
+A production-ready static site deployment with:
+- Multi-stage Docker build (Python + Caddy)
+- Persistent volume for content storage
+- Rapid content synchronization for development
+- Automatic HTTPS with cert-manager
+- Built-in security headers and compression
+
+[**Read Full Documentation →**](Static-Site-Template)
+
+---
+
 #### WordPress - Complete CMS Solution
 **Template ID**: `wordpress`
 
@@ -64,10 +78,24 @@ A full-featured WordPress deployment with:
 - WordPress application with persistent storage
 - MariaDB database backend
 - Ingress configuration for external access
-- Automated backup capabilities
+- Secure credential management
 - Security hardening
 
 [**Read Full Documentation →**](WordPress-Template)
+
+---
+
+#### Laravel - PHP Application Framework (Coming Soon)
+**Template ID**: `laravel`
+
+A production-ready Laravel application deployment with:
+- PHP-FPM with Laravel optimizations
+- MySQL/PostgreSQL database backend
+- Redis for caching and sessions
+- Queue worker configuration
+- Automatic migrations and scheduling
+
+[**Read Full Documentation →**](Laravel-Template)
 
 ## Using Templates
 
