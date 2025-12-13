@@ -230,7 +230,7 @@ displace --debug cluster create myapp
 
 **View current configuration:**
 ```bash
-displace config list
+displace status
 displace auth status
 ```
 
