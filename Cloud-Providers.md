@@ -421,8 +421,8 @@ These commands work with all cloud providers:
 # List all configured providers
 displace provider list
 
-# Test provider connectivity  
-displace provider test <provider-name>
+# Test provider connectivity
+displace provider test <provider-type>
 
 # Configure AWS provider
 displace provider aws configure
@@ -497,7 +497,7 @@ displace project deploy --cluster azure-production
 **Provider authentication fails:**
 ```bash
 # Check provider configuration
-displace provider test <provider-name>
+displace provider test <provider-type>
 
 # Verify cloud CLI access
 aws sts get-caller-identity  # For AWS

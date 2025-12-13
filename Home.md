@@ -28,20 +28,20 @@ The Displace CLI is organized into several main command groups:
 ## Quick Example
 
 ```bash
-# Initialize a new AWS provider
-$ displace provider init aws aws-production
+# Configure AWS provider
+$ displace provider aws configure
 
 # Create a Kubernetes cluster
-$ displace cluster create production --provider aws-production
+$ displace cluster create production --provider aws
 
 # Create your application from a template (i.e. WordPress)
-$ diplace project init wordpress
+$ displace project init wordpress
 
 # Deploy your application
 $ displace project deploy --cluster production
 
-# Monitor your cluster
-$ displace cluster monitor --cluster production
+# Check cluster status
+$ displace cluster status production --provider aws
 ```
 
 ## Getting Started

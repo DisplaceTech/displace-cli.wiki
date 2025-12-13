@@ -356,7 +356,7 @@ displace auth logout
 
 # Provider management
 displace provider list
-displace provider test <provider>
+displace provider test <provider-type>
 
 # Cluster operations
 displace cluster list

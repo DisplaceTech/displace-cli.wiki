@@ -156,7 +156,7 @@ displace provider aws configure
 # Follow prompts for region and AWS profile
 
 # Create production cluster
-displace cluster create production --provider aws-prod
+displace cluster create production --provider aws
 
 # Deploy your project to production
 displace project deploy --cluster production
@@ -197,7 +197,7 @@ displace cluster kubeconfig <name>  # Configure kubectl access
 ```bash
 displace provider list              # List configured providers
 displace provider aws configure     # Configure AWS provider
-displace provider test <name>       # Test provider connectivity
+displace provider test aws          # Test provider connectivity
 ```
 
 ### Monitoring
