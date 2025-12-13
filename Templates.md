@@ -85,15 +85,16 @@ A full-featured WordPress deployment with:
 
 ---
 
-#### Laravel - PHP Application Framework (Coming Soon)
+#### Laravel - PHP Application Framework
 **Template ID**: `laravel`
 
 A production-ready Laravel application deployment with:
-- PHP-FPM with Laravel optimizations
-- MySQL/PostgreSQL database backend
-- Redis for caching and sessions
-- Queue worker configuration
-- Automatic migrations and scheduling
+- PHP-FPM + Nginx with supervisord
+- MySQL database backend with persistent storage
+- Multi-stage Docker build (Composer + Vite)
+- Artisan command integration
+- Queue workers and scheduler support
+- Local development with docker-compose
 
 [**Read Full Documentation →**](Laravel-Template)
 
