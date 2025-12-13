@@ -4,13 +4,26 @@ Cloud providers enable you to deploy and manage Kubernetes clusters in productio
 
 > **Note**: Cloud provider features require a paid plan. Visit [displace.tech](https://displace.tech) for subscription options. Local development is always free.
 
+## Setup Guides
+
+New to cloud providers? Start with our beginner-friendly setup guides:
+
+| Provider | Guide | Status |
+|----------|-------|--------|
+| **AWS** | [AWS Setup Guide](AWS-Setup) | ✅ Available |
+| **GCP** | [GCP Setup Guide](GCP-Setup) | ✅ Available |
+| **Azure** | Coming Soon | 🚧 In Development |
+| **DigitalOcean** | Coming Soon | 🚧 In Development |
+
+These guides assume zero cloud experience and walk you through every step.
+
 ## Overview
 
 Displace supports multiple cloud providers with a unified interface:
 
 - **AWS** - Amazon Elastic Kubernetes Service (EKS) ✅ **Available**
-- **Google Cloud Platform** - Google Kubernetes Engine (GKE) 🚧 **Coming Soon**
-- **Microsoft Azure** - Azure Kubernetes Service (AKS) 🚧 **Coming Soon**  
+- **Google Cloud Platform** - Google Kubernetes Engine (GKE) ✅ **Available**
+- **Microsoft Azure** - Azure Kubernetes Service (AKS) 🚧 **Coming Soon**
 - **DigitalOcean** - DigitalOcean Kubernetes 🚧 **Coming Soon**
 
 Each provider offers:
@@ -25,6 +38,8 @@ Each provider offers:
 ## AWS Provider ✅
 
 Amazon Web Services (AWS) integration provides production-ready EKS clusters with full AWS ecosystem integration.
+
+> **First time?** See our [Complete AWS Setup Guide](AWS-Setup) for step-by-step instructions.
 
 ### Prerequisites
 
@@ -351,25 +366,70 @@ kubectl get hpa --all-namespaces
 - Mix spot and on-demand for production resilience
 - Configure appropriate interruption handling
 
-## Google Cloud Platform 🚧
+## Google Cloud Platform ✅
 
-> **Status**: Coming Soon
-> 
-> Google Kubernetes Engine (GKE) support is in development. Expected features:
+Google Cloud Platform (GCP) integration provides production-ready GKE clusters with full Google Cloud ecosystem integration.
 
-**Planned Features:**
-- Autopilot and Standard GKE clusters  
-- Google Cloud IAM integration
-- Cloud Load Balancing integration
-- Persistent Disk CSI driver
-- Workload Identity for security
-- Cloud Monitoring and Logging
+> **First time?** See our [Complete GCP Setup Guide](GCP-Setup) for step-by-step instructions.
 
-**Estimated Availability**: Q2 2025
+### Prerequisites
 
-To express interest or get updates on GCP support:
-- Contact us at [info@displace.tech](mailto:info@displace.tech)
-- Follow our [GitHub repository](https://github.com/DisplaceTech/displace-cli) for updates
+- **GCP Account**: Google Cloud account with billing enabled
+- **Service Account**: Service account with appropriate IAM roles
+- **Service Account Key**: JSON key file for authentication
+- **Displace Subscription**: Required for GCP provider features
+
+### GCP IAM Roles
+
+Your service account needs these IAM roles:
+
+| Role | Purpose |
+|------|---------|
+| `roles/container.admin` | GKE cluster management |
+| `roles/compute.admin` | Compute resources (nodes, VPCs, firewalls) |
+| `roles/iam.serviceAccountUser` | Using service accounts for node pools |
+| `roles/serviceusage.serviceUsageAdmin` | Enable required APIs |
+
+### Required APIs
+
+Enable these APIs in your GCP project:
+
+- Kubernetes Engine API (`container.googleapis.com`)
+- Compute Engine API (`compute.googleapis.com`)
+- Cloud Resource Manager API (`cloudresourcemanager.googleapis.com`)
+
+### Quick Start
+
+```bash
+# Configure GCP provider
+displace provider gcp configure
+# Prompts for: service account key path, project ID, region
+
+# Test configuration
+displace provider test gcp
+
+# Create a cluster
+displace cluster create my-cluster --provider gcp
+```
+
+### GKE Cluster Features
+
+- **Standard Mode**: Full control over node configuration
+- **Autoscaling**: Automatic node scaling (1-10 nodes default)
+- **Node Types**: e2-medium by default (cost-effective)
+- **Networking**: VPC-native clusters with secondary ranges
+- **Security**: Workload Identity ready
+
+### Cost Considerations
+
+| Resource | Approximate Cost |
+|----------|------------------|
+| GKE management fee | Free (one zonal cluster) |
+| e2-medium node | ~$25/month |
+| e2-small node | ~$15/month |
+| Regional cluster | +$0.10/hour management |
+
+> **Tip**: New GCP accounts receive $300 in free credits for 90 days
 
 ## Microsoft Azure 🚧
 
