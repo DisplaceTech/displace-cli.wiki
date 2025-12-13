@@ -73,6 +73,7 @@ For deployments with cloud providers and advanced project templates, visit [disp
 - [Providers](Providers) - Infrastructure provider management
   - [Local Providers](Local-Providers) - Local development with k3d
   - [Cloud Providers](Cloud-Providers) - AWS, GCP, Azure, and DigitalOcean
+    - [DigitalOcean Setup Guide](DigitalOcean-Setup) - Simplest option for beginners
     - [AWS Setup Guide](AWS-Setup) - Step-by-step AWS configuration
     - [GCP Setup Guide](GCP-Setup) - Step-by-step Google Cloud configuration
 - [Application Templates](Templates) - Pre-built application deployments

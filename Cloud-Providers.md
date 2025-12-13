@@ -8,12 +8,14 @@ Cloud providers enable you to deploy and manage Kubernetes clusters in productio
 
 New to cloud providers? Start with our beginner-friendly setup guides:
 
-| Provider | Guide | Status |
-|----------|-------|--------|
-| **AWS** | [AWS Setup Guide](AWS-Setup) | ✅ Available |
-| **GCP** | [GCP Setup Guide](GCP-Setup) | ✅ Available |
-| **Azure** | Coming Soon | 🚧 In Development |
-| **DigitalOcean** | Coming Soon | 🚧 In Development |
+| Provider | Guide | Status | Complexity |
+|----------|-------|--------|------------|
+| **DigitalOcean** | [DigitalOcean Setup Guide](DigitalOcean-Setup) | ✅ Available | ⭐ Easiest |
+| **AWS** | [AWS Setup Guide](AWS-Setup) | ✅ Available | ⭐⭐⭐ Complex |
+| **GCP** | [GCP Setup Guide](GCP-Setup) | ✅ Available | ⭐⭐ Medium |
+| **Azure** | Coming Soon | 🚧 In Development | - |
+
+> **New to cloud?** Start with [DigitalOcean](DigitalOcean-Setup) - it's the simplest provider with just one API token needed.
 
 These guides assume zero cloud experience and walk you through every step.
 
@@ -21,10 +23,10 @@ These guides assume zero cloud experience and walk you through every step.
 
 Displace supports multiple cloud providers with a unified interface:
 
+- **DigitalOcean** - DigitalOcean Kubernetes (DOKS) ✅ **Available** ⭐ Simplest
 - **AWS** - Amazon Elastic Kubernetes Service (EKS) ✅ **Available**
 - **Google Cloud Platform** - Google Kubernetes Engine (GKE) ✅ **Available**
 - **Microsoft Azure** - Azure Kubernetes Service (AKS) 🚧 **Coming Soon**
-- **DigitalOcean** - DigitalOcean Kubernetes 🚧 **Coming Soon**
 
 Each provider offers:
 - Managed Kubernetes clusters
@@ -451,25 +453,69 @@ To express interest or get updates on Azure support:
 - Contact us at [info@displace.tech](mailto:info@displace.tech)
 - Follow our [GitHub repository](https://github.com/DisplaceTech/displace-cli) for updates
 
-## DigitalOcean 🚧
+## DigitalOcean ✅ (Recommended for Beginners)
 
-> **Status**: Coming Soon
->
-> DigitalOcean Kubernetes (DOKS) support is in development. Expected features:
+DigitalOcean is the **simplest cloud provider** to get started with. Just one API token - no complex IAM policies or service accounts required.
 
-**Planned Features:**
-- DOKS cluster provisioning
-- DigitalOcean Load Balancer integration
-- Block Storage CSI driver
-- DigitalOcean monitoring integration
-- Flexible Droplet configurations
-- Cost-effective cluster management
+> **First time with cloud?** [Start with our DigitalOcean Setup Guide](DigitalOcean-Setup) - you'll be running in 5 minutes.
 
-**Estimated Availability**: Q2 2025
+### Why DigitalOcean?
 
-To express interest or get updates on DigitalOcean support:
-- Contact us at [info@displace.tech](mailto:info@displace.tech)
-- Follow our [GitHub repository](https://github.com/DisplaceTech/displace-cli) for updates
+| Feature | DigitalOcean | AWS | GCP |
+|---------|--------------|-----|-----|
+| Setup complexity | 1 API token | IAM user + policy | Service account + roles |
+| Control plane cost | **Free** | $72/month | Free |
+| Minimum node | $12/month | ~$50/month | ~$25/month |
+| Setup time | ~5 minutes | ~20 minutes | ~15 minutes |
+
+### Prerequisites
+
+- **DigitalOcean Account**: Free to create at [digitalocean.com](https://digitalocean.com)
+- **API Token**: One token with Full Access scope
+- **Displace Subscription**: Required for DigitalOcean provider features
+
+### Quick Start
+
+```bash
+# Configure DigitalOcean provider (just needs one API token!)
+displace provider digitalocean configure
+# Or use the short alias:
+displace provider do configure
+
+# Test configuration
+displace provider test do
+
+# Create a cluster
+displace cluster create my-cluster --provider do
+```
+
+### DOKS Cluster Features
+
+- **Free Control Plane**: Only pay for worker nodes
+- **Autoscaling**: Automatic node scaling (1-3 nodes default)
+- **Managed Upgrades**: Kubernetes version updates handled by DO
+- **Load Balancers**: Easy integration ($12/month each)
+- **Block Storage**: Persistent volumes via CSI driver
+
+### Node Pricing
+
+| Node Size | vCPUs | RAM | Monthly Cost |
+|-----------|-------|-----|--------------|
+| `s-1vcpu-2gb` | 1 | 2GB | $12 |
+| `s-2vcpu-4gb` | 2 | 4GB | $24 |
+| `s-4vcpu-8gb` | 4 | 8GB | $48 |
+
+### Available Regions
+
+| Region | Location |
+|--------|----------|
+| `nyc3` | New York |
+| `sfo3` | San Francisco |
+| `lon1` | London |
+| `ams3` | Amsterdam |
+| `sgp1` | Singapore |
+
+> **Full Guide**: [DigitalOcean Setup Guide](DigitalOcean-Setup)
 
 ## Provider Management
 
