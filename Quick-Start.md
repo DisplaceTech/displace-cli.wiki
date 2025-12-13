@@ -45,6 +45,25 @@ displace version
 displace status
 ```
 
+### Updates
+
+Displace automatically checks for updates every hour. You can also manage updates manually:
+
+```bash
+# Check for available updates
+displace update --check-only
+
+# Install available updates
+displace update
+
+# View current update settings
+displace update --configure
+
+# Enable/disable automatic update checking
+displace update --enable-auto
+displace update --disable-auto
+```
+
 ## Initial Setup
 
 After installation, run the setup command to configure your local environment:
@@ -191,6 +210,8 @@ displace project destroy            # Remove deployment
 displace cluster list               # List all clusters
 displace cluster status <name>      # Check cluster health
 displace cluster kubeconfig <name>  # Configure kubectl access
+displace cluster import             # Import existing kubeconfig clusters
+displace cluster import --all       # Import all clusters without prompting
 ```
 
 ### Provider Management
@@ -205,6 +226,14 @@ displace provider test aws          # Test provider connectivity
 kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80  # Access Grafana
 kubectl get pods                    # Check pod status
 kubectl logs <pod-name>             # View application logs
+```
+
+### System Management
+```bash
+displace status                     # Show system status
+displace version                    # Show version info
+displace update                     # Update to latest version
+displace update --check-only        # Check for updates only
 ```
 
 ## Next Steps
