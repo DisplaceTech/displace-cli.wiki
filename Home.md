@@ -23,6 +23,7 @@ The Displace CLI is organized into several main command groups:
 - **`displace provider`** - Cloud provider configuration and management
 - **`displace cluster`** - Kubernetes cluster lifecycle management
 - **`displace project`** - Application project deployment and management
+- **`displace registry`** - Container registry management
 - **`displace config`** - CLI configuration management
 
 ## Quick Example
@@ -81,9 +82,14 @@ For deployments with cloud providers and advanced project templates, visit [disp
   - [WordPress Template](WordPress-Template) - Complete WordPress deployment
   - [Laravel Template](Laravel-Template) - PHP application framework
 
+### Development Tools
+- [Dev Mode](Dev-Mode) - Live file synchronization for rapid development
+- [Container Registry](Container-Registry) - In-cluster image storage and management
+
 ### Infrastructure & Security
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
+- [Roadmap](Roadmap) - Planned features and CLI development
 
 ### Advanced Topics
 - Authentication and API Keys
