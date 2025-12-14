@@ -71,6 +71,20 @@ A production-ready static site deployment with:
 
 ---
 
+#### Simple PHP - Lightweight PHP Hosting
+**Template ID**: `simplephp`
+
+A lightweight PHP deployment without frameworks or databases:
+- PHP-FPM + Nginx production setup
+- No database requirement
+- Content synchronization for development
+- Automatic HTTPS with cert-manager
+- Ideal for file repositories, landing pages, and legacy PHP
+
+[**Read Full Documentation →**](SimplePHP-Template)
+
+---
+
 #### WordPress - Complete CMS Solution
 **Template ID**: `wordpress`
 

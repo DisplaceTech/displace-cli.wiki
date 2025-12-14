@@ -79,6 +79,7 @@ For deployments with cloud providers and advanced project templates, visit [disp
     - [GCP Setup Guide](GCP-Setup) - Step-by-step Google Cloud configuration
 - [Application Templates](Templates) - Pre-built application deployments
   - [Static Site Template](Static-Site-Template) - High-performance static hosting
+  - [Simple PHP Template](SimplePHP-Template) - Lightweight PHP without frameworks
   - [WordPress Template](WordPress-Template) - Complete WordPress deployment
   - [Laravel Template](Laravel-Template) - PHP application framework
 
