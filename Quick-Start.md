@@ -216,6 +216,7 @@ displace project destroy             # Remove deployment
 displace cluster create <name>      # Create new cluster
 displace cluster list               # List all clusters
 displace cluster status <name>      # Check cluster health
+displace cluster bootstrap <name>   # Install components on existing cluster
 displace cluster scale <name> <n>   # Scale to n worker nodes
 displace cluster kubeconfig <name>  # Configure kubectl access
 displace cluster import             # Import existing kubeconfig clusters
@@ -280,6 +281,65 @@ displace project restart --cluster production
    displace project logs -f
    kubectl rollout status deployment/wordpress -n my-site
 ```
+
+### Cluster Bootstrap
+
+Install core components (monitoring, ingress, Cloudflare Tunnel) on an existing cluster:
+
+```bash
+# Bootstrap with all components (default)
+displace cluster bootstrap production --provider aws
+
+# Bootstrap specific cluster
+displace cluster bootstrap my-cluster --provider gcp
+
+# Disable specific components
+displace cluster bootstrap production --provider aws --monitoring=false
+
+# Wait for cluster to be ready before bootstrapping (AWS)
+displace cluster bootstrap production --provider aws --wait
+```
+
+**Flags:**
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--provider` | | Provider name (required) |
+| `--monitoring` | `true` | Install Prometheus, Grafana, Alertmanager |
+| `--ingress` | `true` | Install nginx ingress controller |
+| `--cloudflared` | `true` | Install Cloudflare Tunnel daemon |
+| `--wait` | `false` | Wait for cluster ready before bootstrapping |
+
+**Expected output:**
+```
+Bootstrapping cluster: production (aws)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Installing components...
+  ✓ Ingress controller (nginx)
+  ✓ Monitoring stack (Prometheus, Grafana, Alertmanager)
+  ✓ Cloudflare Tunnel daemon
+
+Verifying installation...
+  ✓ ingress-nginx-controller: Running
+  ✓ prometheus-server: Running
+  ✓ grafana: Running
+  ✓ cloudflared: Running
+
+Bootstrap complete!
+
+Access monitoring:
+  kubectl port-forward -n monitoring svc/grafana 3000:80
+```
+
+**Use cases:**
+- Setting up imported clusters
+- Re-installing components after updates
+- Configuring clusters created outside Displace
+- Selective component installation
+
+> **Note:** `displace cluster create` automatically runs bootstrap. Use this command for existing clusters or when you need to reinstall components.
+
+---
 
 ### Cluster Scale
 

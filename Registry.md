@@ -9,8 +9,10 @@ flowchart LR
     subgraph commands["Registry Commands"]
         create["displace registry create"]
         status["displace registry status"]
+        health["displace registry health"]
         push["displace registry push"]
         list["displace registry list"]
+        gc["displace registry gc"]
         delete["displace registry delete"]
     end
 
@@ -20,8 +22,10 @@ flowchart LR
 
     create -->|"Creates"| registry
     status -->|"Checks"| registry
+    health -->|"Diagnoses"| registry
     push -->|"Uploads"| images
     list -->|"Queries"| images
+    gc -->|"Cleans"| images
     delete -->|"Removes"| registry
 ```
 
@@ -132,6 +136,109 @@ displace registry status --json
 
 ---
 
+### displace registry health
+
+Runs comprehensive health checks on the container registry to diagnose issues.
+
+**Syntax:**
+```bash
+displace registry health [flags]
+```
+
+**Flags:**
+| Flag | Short | Description | Default |
+|------|-------|-------------|---------|
+| `--name` | | Registry name to check | `displace-registry` |
+| `--verbose` | `-v` | Show detailed diagnostics | `false` |
+
+**Examples:**
+
+```bash
+# Basic health check
+displace registry health
+```
+
+**Expected output:**
+```
+Registry Health Check: k3d-displace-registry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Container Status    Running
+✅ API Accessible      http://localhost:5000/v2/
+✅ Read Access         Catalog accessible
+✅ Network             Reachable from cluster
+
+All health checks passed!
+```
+
+```bash
+# Verbose diagnostics
+displace registry health --verbose
+```
+
+**Verbose output:**
+```
+Registry Health Check: k3d-displace-registry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Container Status
+  Name:       k3d-displace-registry
+  Image:      registry:2
+  State:      running
+  Uptime:     2d 4h 32m
+  ✅ PASS
+
+API Accessibility
+  Endpoint:   http://localhost:5000/v2/
+  Response:   200 OK
+  Latency:    2ms
+  ✅ PASS
+
+Read Access
+  Catalog:    GET /v2/_catalog
+  Response:   {"repositories":["myapp","wordpress"]}
+  ✅ PASS
+
+Network Connectivity
+  Cluster DNS:  k3d-displace-registry:5000
+  Resolution:   172.18.0.2
+  Port Check:   5000/tcp open
+  ✅ PASS
+
+All health checks passed!
+```
+
+```bash
+# Check specific registry
+displace registry health --name my-registry
+```
+
+**When health check fails:**
+```
+Registry Health Check: k3d-displace-registry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Container Status    Running
+❌ API Accessible      Connection refused
+⏭️  Read Access         Skipped (API unavailable)
+⏭️  Network             Skipped (API unavailable)
+
+Health check failed!
+
+Suggested fixes:
+  1. Restart the registry: docker restart k3d-displace-registry
+  2. Check Docker logs: docker logs k3d-displace-registry
+  3. Recreate registry: displace registry delete && displace registry create
+```
+
+**Use cases:**
+- Diagnosing push/pull failures
+- Verifying registry setup after installation
+- Troubleshooting network connectivity issues
+- Pre-deployment validation in CI/CD
+
+---
+
 ### displace registry push
 
 Pushes a local Docker image to the cluster's container registry.
@@ -231,6 +338,113 @@ displace registry list --json
   }
 ]
 ```
+
+---
+
+### displace registry gc
+
+Runs garbage collection to clean up unused image layers and free storage space.
+
+**Syntax:**
+```bash
+displace registry gc [flags]
+```
+
+**Flags:**
+| Flag | Short | Description | Default |
+|------|-------|-------------|---------|
+| `--dry-run` | | Preview what would be deleted | `false` |
+| `--force` | `-f` | Skip confirmation prompt | `false` |
+
+**Examples:**
+
+```bash
+# Dry run to see what would be cleaned
+displace registry gc --dry-run
+```
+
+**Expected output (dry run):**
+```
+Registry Garbage Collection: k3d-displace-registry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[DRY RUN] The following would be removed:
+
+Unreferenced Blobs:
+  sha256:a3ed95...  12.4 MB
+  sha256:f7e294...   8.2 MB
+  sha256:c1b823...  45.1 MB
+
+Orphaned Manifests:
+  myapp@sha256:old123...  (no tags)
+  test-image@sha256:abc...  (no tags)
+
+Summary:
+  Blobs to remove:     3
+  Manifests to remove: 2
+  Space to reclaim:    65.7 MB
+
+Run without --dry-run to perform cleanup.
+```
+
+```bash
+# Run garbage collection
+displace registry gc
+```
+
+**Expected output:**
+```
+Registry Garbage Collection: k3d-displace-registry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  Warning: This will permanently remove unused image layers.
+    Make sure no pushes are currently in progress.
+
+Proceed with garbage collection? (y/N): y
+
+Analyzing registry...
+  Found 3 unreferenced blobs
+  Found 2 orphaned manifests
+
+Removing unreferenced blobs...
+  ✓ sha256:a3ed95...  12.4 MB
+  ✓ sha256:f7e294...   8.2 MB
+  ✓ sha256:c1b823...  45.1 MB
+
+Removing orphaned manifests...
+  ✓ myapp@sha256:old123...
+  ✓ test-image@sha256:abc...
+
+Garbage collection complete!
+  Blobs removed:     3
+  Manifests removed: 2
+  Space reclaimed:   65.7 MB
+```
+
+```bash
+# Force garbage collection without confirmation
+displace registry gc --force
+```
+
+**When nothing to clean:**
+```
+Registry Garbage Collection: k3d-displace-registry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Analyzing registry...
+
+No garbage found! Registry is clean.
+  Active images:  12
+  Total size:     234.5 MB
+```
+
+**Use cases:**
+- Freeing disk space after many image pushes
+- Cleaning up old development images
+- Removing untagged/orphaned images
+- Periodic maintenance in CI/CD pipelines
+
+> **Warning:** Garbage collection cannot be undone. Ensure no image pushes are in progress when running this command.
 
 ---
 
@@ -482,18 +696,6 @@ docker start k3d-displace-registry
 displace registry delete displace-registry --force
 displace registry create displace-registry
 ```
-
----
-
-## Future Commands
-
-The following commands are planned for future releases:
-
-| Command | Description | Status |
-|---------|-------------|--------|
-| `displace registry health` | Health check with detailed diagnostics | Planned |
-| `displace registry gc` | Garbage collection for unused images | Planned |
-| `displace registry prune` | Remove old/unused image tags | Planned |
 
 ---
 
