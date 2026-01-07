@@ -444,7 +444,7 @@ displace project status --watch --cluster production
 ═══════════════════════════════════════════════════════════════
 Namespace: my-wordpress-site
 Context:   k3d-displace-local
-Updated:   2024-11-15 14:32:05 (every 2s)
+Updated:   2026-01-07 14:32:05 (every 2s)
 
 PODS
 ────────────────────────────────────────────────────────────────
@@ -533,9 +533,9 @@ displace project logs --all
 ```
 Streaming logs from: my-wordpress-site/wordpress-7d9f8b6c4d-x2k9m
 
-[php-fpm] 172.17.0.1 - - [15/Nov/2024:14:32:05 +0000] "GET / HTTP/1.1" 200 4523
-[php-fpm] 172.17.0.1 - - [15/Nov/2024:14:32:06 +0000] "GET /wp-admin/ HTTP/1.1" 302 0
-[nginx] 2024/11/15 14:32:07 [notice] upstream response time: 0.045s
+[php-fpm] 172.17.0.1 - - [07/Jan/2026:14:32:05 +0000] "GET / HTTP/1.1" 200 4523
+[php-fpm] 172.17.0.1 - - [07/Jan/2026:14:32:06 +0000] "GET /wp-admin/ HTTP/1.1" 302 0
+[nginx] 2026/01/07 14:32:07 [notice] upstream response time: 0.045s
 ```
 
 ---
