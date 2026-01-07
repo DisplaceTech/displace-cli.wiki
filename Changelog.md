@@ -284,4 +284,4 @@ Releases are published as needed, with patch releases for critical fixes and min
 **Related Documentation:**
 - [Getting Started](Getting-Started) - New to Displace? Start here
 - [Quick Start](Quick-Start) - Command reference
-- [CLI Roadmap](CLI-Roadmap) - Upcoming features
+- [Roadmap](Roadmap) - Upcoming features
