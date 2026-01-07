@@ -26,27 +26,18 @@ Displace provides in-cluster container registries:
 
 ### Local Development (k3d)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Local Development                         │
-│                                                               │
-│  ┌──────────┐     docker push      ┌─────────────────────┐   │
-│  │  Docker  │ ──────────────────▶ │ k3d-displace-registry│   │
-│  │  Client  │                      │ (localhost:5000)     │   │
-│  └──────────┘                      └──────────┬──────────┘   │
-│                                                │              │
-│                                                │ k3d network  │
-│                                                ▼              │
-│                                    ┌─────────────────────┐   │
-│                                    │   k3d Cluster       │   │
-│                                    │   (displace-local)  │   │
-│                                    │                     │   │
-│                                    │   Pull images from: │   │
-│                                    │   k3d-displace-     │   │
-│                                    │   registry:5000     │   │
-│                                    └─────────────────────┘   │
-│                                                               │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph local["Local Development Environment"]
+        docker["Docker Client"]
+        registry["k3d-displace-registry<br/>(localhost:5000)"]
+        subgraph cluster["k3d Cluster (displace-local)"]
+            pods["Application Pods<br/>Pull from: k3d-displace-registry:5000"]
+        end
+    end
+
+    docker -->|"docker push"| registry
+    registry -->|"k3d network"| pods
 ```
 
 **Key Features:**
@@ -57,24 +48,23 @@ Displace provides in-cluster container registries:
 
 ### Remote Clusters (AWS/GCP/Azure/DO)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     Remote Cluster                           │
-│                                                               │
-│  ┌──────────┐     port-forward      ┌────────────────────┐  │
-│  │  Local   │     or ingress        │  Kubernetes        │  │
-│  │  Machine │ ──────────────────▶  │  Cluster           │  │
-│  └──────────┘                       │                    │  │
-│       │                             │  ┌──────────────┐  │  │
-│       │ docker push                 │  │ displace-    │  │  │
-│       │ (via tunnel)                │  │ registry     │  │  │
-│       ▼                             │  │              │  │  │
-│  ┌──────────────────────────────────┤  │ PVC: 20Gi   │  │  │
-│  │ registry.cluster.local:5000      │  └──────────────┘  │  │
-│  │ (Ingress/Port-forward)           │        │           │  │
-│  └──────────────────────────────────┴────────┘           │  │
-│                                      Application Pods     │  │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph local["Local Machine"]
+        client["Docker Client"]
+    end
+
+    subgraph remote["Remote Kubernetes Cluster"]
+        ingress["registry.cluster.local:5000<br/>(Ingress/Port-forward)"]
+        subgraph registry_pod["displace-registry"]
+            registry["Container Registry<br/>PVC: 20Gi"]
+        end
+        pods["Application Pods"]
+    end
+
+    client -->|"docker push<br/>(via tunnel)"| ingress
+    ingress --> registry
+    registry -->|"Image Pull"| pods
 ```
 
 **Key Features:**
