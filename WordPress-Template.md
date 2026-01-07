@@ -24,7 +24,7 @@ mkdir my-wordpress-site && cd my-wordpress-site
 displace project init wordpress
 
 # Deploy to local cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Get access information
 displace project info
@@ -261,7 +261,7 @@ spec:
 
 ```bash
 # Deploy to local k3d cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Port forward for direct access
 kubectl port-forward service/wordpress-service 8080:80

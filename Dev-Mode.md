@@ -272,7 +272,7 @@ This prevents overwhelming the cluster during rapid edits like auto-save.
 displace project init laravel
 
 # Deploy to local cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Start dev mode watching src directory
 displace project dev --local --watch ./src
@@ -288,7 +288,7 @@ displace project dev --local --watch ./src
 displace project init static
 
 # Deploy locally
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Start dev mode
 displace project dev --local --watch ./content

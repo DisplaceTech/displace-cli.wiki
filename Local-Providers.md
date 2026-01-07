@@ -63,7 +63,7 @@ displace provider list
 displace provider test local
 
 # Deploy to local cluster (uses displace-local cluster)
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 ```
 
 ### Project Development Workflow
@@ -76,7 +76,7 @@ displace project deploy --cluster local
 
 2. **Deploy Locally**
    ```bash
-   displace project deploy --cluster local
+   displace project deploy --cluster displace-local
    ```
 
 3. **Access Application**
@@ -97,7 +97,7 @@ displace project deploy --cluster local
    kubectl logs deployment/my-app-wordpress
    
    # Access monitoring
-   kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80
+   kubectl port-forward -n monitoring svc/grafana 3000:80
    ```
 
 ## Local Cluster Features

@@ -31,7 +31,7 @@ displace project init static
 # - Domain name (e.g., "blog.example.com")
 
 # Deploy to local cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Get access information
 displace project info
@@ -173,7 +173,7 @@ The generated Makefile includes comprehensive commands:
 
 ```bash
 # Deploy to local k3d cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Access your site
 # Automatic: http://my-static-site.local.displace.tech

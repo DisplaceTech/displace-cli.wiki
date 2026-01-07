@@ -107,7 +107,7 @@ Deploy your project to the local development cluster:
 
 ```bash
 # Deploy to local k3d cluster (always free)
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 ```
 
 ### 3. Access Your Application
@@ -131,7 +131,7 @@ Access the built-in monitoring stack:
 
 ```bash
 # Open Grafana dashboard
-kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80
+kubectl port-forward -n monitoring svc/grafana 3000:80
 ```
 
 Visit http://grafana.local.displace.tech:3000 (admin/admin) to view metrics and logs.
@@ -233,7 +233,7 @@ displace provider test aws          # Test provider connectivity
 
 ### Monitoring
 ```bash
-kubectl port-forward -n monitoring svc/kube-prometheus-stack-grafana 3000:80  # Access Grafana
+kubectl port-forward -n monitoring svc/grafana 3000:80  # Access Grafana
 kubectl get pods                    # Check pod status
 kubectl logs <pod-name>             # View application logs
 ```

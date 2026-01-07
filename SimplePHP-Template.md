@@ -47,7 +47,7 @@ displace project init simplephp
 cp -r /path/to/your/php-files/* public/
 
 # Deploy to local cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Access your application
 make port-forward
@@ -247,7 +247,7 @@ location ~ \.php$ {
 
 ```bash
 # Deploy to local k3d cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Access via port forward
 make port-forward

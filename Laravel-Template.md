@@ -460,7 +460,7 @@ cd src && npm run dev
 
 ```bash
 # Deploy to local k3d cluster
-displace project deploy --cluster local
+displace project deploy --cluster displace-local
 
 # Run migrations
 make migrate
