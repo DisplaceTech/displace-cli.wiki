@@ -444,6 +444,7 @@ displace project dev --sync-method kubectl
 2. **Use pod selector** when project has multiple deployments
 3. **Combine with hot reload** for best experience
 4. **Keep watch paths minimal** for performance
+5. **Use `displace project restart`** to pick up ConfigMap changes that require pod restart
 
 ## Integration with Templates
 
@@ -474,5 +475,6 @@ Each template is optimized for dev mode:
 **Related Documentation:**
 - [Local Providers](Local-Providers) - Setting up local k3d clusters
 - [Application Templates](Templates) - Template-specific development
-- [Quick Start Guide](Quick-Start) - Getting started with Displace
+- [Quick Start Guide](Quick-Start) - Getting started with Displace (includes `project restart`)
 - [Container Registry](Container-Registry) - Building and pushing images
+- [WordPress Customization](WordPress-Customization) - Dev mode with themes and plugins

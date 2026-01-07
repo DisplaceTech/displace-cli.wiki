@@ -191,9 +191,9 @@ displace template list
 
 Common templates include:
 - **wordpress** - Complete WordPress site with database
-- **static-site** - Static website deployment
-- **api** - REST API service template
-- **microservices** - Microservices architecture
+- **laravel** - PHP Laravel application framework
+- **simplephp** - Lightweight PHP without frameworks
+- **static** - High-performance static site hosting
 
 ## Common Commands
 
@@ -202,16 +202,23 @@ Common templates include:
 displace project init <template>     # Initialize new project
 displace project deploy              # Deploy to cluster
 displace project info                # Show project details
-displace project destroy            # Remove deployment
+displace project restart             # Rolling restart of pods
+displace project logs                # View application logs
+displace project shell               # Shell into running pod
+displace project port-forward        # Forward local port to service
+displace project destroy             # Remove deployment
 ```
 
 ### Cluster Management
 ```bash
+displace cluster create <name>      # Create new cluster
 displace cluster list               # List all clusters
 displace cluster status <name>      # Check cluster health
+displace cluster scale <name> <n>   # Scale to n worker nodes
 displace cluster kubeconfig <name>  # Configure kubectl access
 displace cluster import             # Import existing kubeconfig clusters
 displace cluster import --all       # Import all clusters without prompting
+displace cluster delete <name>      # Delete a cluster
 ```
 
 ### Provider Management
@@ -235,6 +242,99 @@ displace version                    # Show version info
 displace update                     # Update to latest version
 displace update --check-only        # Check for updates only
 ```
+
+## New Command Reference
+
+### Project Restart
+
+Perform a rolling restart of application pods without redeploying:
+
+```bash
+# Restart pods in current project
+displace project restart
+
+# Restart specific deployment
+displace project restart --deployment wordpress
+
+# Restart all deployments in namespace
+displace project restart --all
+
+# Target specific cluster
+displace project restart --cluster production
+```
+
+**Use cases:**
+- Pick up ConfigMap or Secret changes
+- Force pod recreation without image changes
+- Clear application caches
+- Recover from transient issues
+
+**Expected output:**
+```
+🔄 Restarting deployment wordpress in namespace my-site...
+✅ Restart initiated successfully
+
+💡 Monitor progress with:
+   displace project logs -f
+   kubectl rollout status deployment/wordpress -n my-site
+```
+
+### Cluster Scale
+
+Scale the number of worker nodes in a cluster:
+
+```bash
+# Scale cluster to 3 nodes
+displace cluster scale production 3
+
+# Scale with explicit provider
+displace cluster scale production 5 --provider aws
+```
+
+**Arguments:**
+- `cluster-name` - Name of the cluster to scale
+- `node-count` - Target number of worker nodes (minimum: 1)
+
+**Behavior by provider:**
+- **AWS/GCP/DigitalOcean**: Updates node group/pool via infrastructure tooling
+- **Local k3d**: Adds or removes agent containers
+
+**Expected output:**
+```
+Scaling cluster 'production' (aws)
+  Current nodes: 2
+  Target nodes:  5
+
+Scaling in progress...
+```
+
+### Automatic Docker Build (Deploy)
+
+When deploying a project with a `Dockerfile`, Displace automatically builds and pushes images:
+
+```bash
+# Automatic build + deploy (if Dockerfile exists)
+displace project deploy --cluster displace-local
+
+# Skip automatic build
+displace project deploy --skip-build
+
+# Build only (no deploy)
+displace project deploy --build-only
+
+# Custom image tag
+displace project deploy --tag v1.2.3
+
+# Build but don't push
+displace project deploy --no-push
+```
+
+**Workflow:**
+1. Detects `Dockerfile` in project root
+2. Builds image with Docker
+3. Pushes to cluster registry (local k3d registry)
+4. Updates manifest image references
+5. Deploys to cluster
 
 ## Next Steps
 
