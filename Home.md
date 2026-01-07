@@ -92,6 +92,7 @@ For deployments with cloud providers and advanced project templates, visit [disp
 ### Development Tools
 - [Dev Mode](Dev-Mode) - Live file synchronization for rapid development
 - [Container Registry](Container-Registry) - In-cluster image storage and management
+- [Registry Commands](Registry) - CLI reference for registry operations
 
 ### Infrastructure & Security
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure

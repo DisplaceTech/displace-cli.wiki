@@ -4,6 +4,33 @@ The Laravel template provides a production-ready deployment for Laravel PHP appl
 
 > **Template Repository**: [github.com/DisplaceTech/displace-template-laravel](https://github.com/DisplaceTech/displace-template-laravel)
 
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph cluster["Kubernetes Cluster"]
+        subgraph laravel["Laravel Pod"]
+            nginx["Nginx"]
+            php["PHP-FPM"]
+            supervisor["Supervisord"]
+        end
+        subgraph mysql["MySQL Pod"]
+            db["MySQL 8.0"]
+            pvc_db["PVC: 10Gi"]
+        end
+        ingress["Ingress Controller"]
+        pvc_app["PVC: Storage"]
+    end
+
+    client["Browser"] --> ingress
+    ingress --> nginx
+    nginx --> php
+    php --> db
+    supervisor --> php
+    laravel --> pvc_app
+    db --> pvc_db
+```
+
 ## Overview
 
 The Laravel template includes:
@@ -19,34 +46,133 @@ The Laravel template includes:
 
 ## Quick Start
 
+### Step 1: Create Project Directory
+
 ```bash
-# Create project directory
 mkdir my-laravel-app && cd my-laravel-app
-
-# Initialize Laravel project
-displace project init laravel
-
-# You'll be prompted for:
-# - Project name (e.g., "my-app")
-# - Kubernetes namespace (defaults to project name)
-# - Domain name (e.g., "app.example.com")
-
-# Add your Laravel application
-cp -r /path/to/your/laravel-app/* src/
-# Or create a new Laravel app:
-# composer create-project laravel/laravel src
-
-# Build and deploy
-make build
-make deploy
-
-# Run migrations
-make migrate
-
-# Access your application
-make port-forward
-# Visit http://localhost:8080
 ```
+
+### Step 2: Initialize Laravel Project
+
+```bash
+displace project init laravel
+```
+
+**Expected output:**
+```
+Displace Project Initialization
+================================
+
+Template: laravel
+
+Enter project name [my-laravel-app]: my-laravel-app
+Enter Kubernetes namespace [my-laravel-app]: my-laravel-app
+Enter domain name [app.local]: myapp.local
+
+Generating project files...
+  ✓ Created Dockerfile
+  ✓ Created docker-compose.yaml
+  ✓ Created docker/nginx.conf
+  ✓ Created docker/php.ini
+  ✓ Created docker/supervisord.conf
+  ✓ Created manifests/01-namespace.yaml
+  ✓ Created manifests/02-database-secret.yaml
+  ✓ Created manifests/03-mysql.yaml
+  ✓ Created manifests/04-laravel.yaml
+  ✓ Created manifests/05-service.yaml
+  ✓ Created manifests/06-ingress.yaml
+  ✓ Created .credentials
+  ✓ Created .gitignore
+  ✓ Created Makefile
+  ✓ Created README.md
+
+Project initialized successfully!
+
+Your credentials have been saved to .credentials
+  APP_KEY: base64:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  DB Password: <generated>
+
+Next steps:
+  1. Add your Laravel app to src/ directory
+  2. Run 'make build' to build the Docker image
+  3. Run 'make deploy' to deploy to your cluster
+```
+
+### Step 3: Add Your Laravel Application
+
+```bash
+# Option A: Copy existing Laravel app
+cp -r /path/to/your/laravel-app/* src/
+
+# Option B: Create a new Laravel app
+composer create-project laravel/laravel src
+```
+
+### Step 4: Build and Deploy
+
+```bash
+# Build the Docker image
+make build
+
+# Deploy to local cluster
+make deploy
+```
+
+**Expected output:**
+```
+Building Laravel image...
+[+] Building 45.2s (18/18) FINISHED
+ => [composer] Installing PHP dependencies...
+ => [node] Installing Node dependencies...
+ => [node] Building assets with Vite...
+ => [production] Copying application files...
+✓ Build complete: my-laravel-app:latest
+
+Deploying to cluster: displace-local
+  ✓ namespace/my-laravel-app created
+  ✓ secret/database-secret created
+  ✓ persistentvolumeclaim/mysql-pvc created
+  ✓ deployment/mysql created
+  ✓ service/mysql-service created
+  ✓ deployment/laravel created
+  ✓ service/laravel-service created
+  ✓ ingress/laravel-ingress created
+
+Deployment complete!
+```
+
+### Step 5: Run Migrations
+
+```bash
+make migrate
+```
+
+**Expected output:**
+```
+Running migrations on pod: laravel-xxxxxxxxxx-xxxxx
+
+   INFO  Running migrations.
+
+  2024_01_01_000000_create_users_table .............. 45ms DONE
+  2024_01_01_000001_create_password_reset_tokens_table  12ms DONE
+  2024_01_01_000002_create_sessions_table ........... 18ms DONE
+
+✓ Migrations complete
+```
+
+### Step 6: Access Your Application
+
+```bash
+make port-forward
+```
+
+**Expected output:**
+```
+Forwarding from 127.0.0.1:8080 -> 80
+Forwarding from [::1]:8080 -> 80
+```
+
+Visit **http://localhost:8080** in your browser.
 
 ## Template Structure
 
@@ -217,6 +343,30 @@ FROM php:8.3-fpm-alpine
 
 ## Local Development
 
+### Development Workflow Options
+
+```mermaid
+flowchart TB
+    subgraph options["Choose Your Workflow"]
+        direction LR
+        subgraph docker["docker-compose"]
+            dc1["Fastest startup"]
+            dc2["Local MySQL"]
+            dc3["Volume mounts"]
+        end
+        subgraph k8s["Kubernetes + Dev Mode"]
+            k1["Production-like"]
+            k2["Live sync to pods"]
+            k3["Real ingress/services"]
+        end
+    end
+```
+
+| Workflow | Best For | Command |
+|----------|----------|---------|
+| **docker-compose** | Quick iteration, local-only | `make dev` |
+| **Kubernetes + Dev Mode** | Testing K8s configs, pre-production | `displace project dev` |
+
 ### Using docker-compose
 
 Start a local development environment that mirrors production:
@@ -224,7 +374,23 @@ Start a local development environment that mirrors production:
 ```bash
 # Start all services (Laravel + MySQL)
 make dev
+```
 
+**Expected output:**
+```
+[+] Running 3/3
+ ✔ Network my-laravel-app_default  Created
+ ✔ Container my-laravel-app-mysql  Started
+ ✔ Container my-laravel-app-app    Started
+
+Laravel development server started:
+  App:   http://localhost:8080
+  MySQL: localhost:3306
+
+Watching for file changes...
+```
+
+```bash
 # Laravel available at http://localhost:8080
 # MySQL available at localhost:3306
 
@@ -235,7 +401,48 @@ make dev-logs
 make dev-down
 ```
 
-### Hot Reloading
+### Dev Mode (Kubernetes Live Sync)
+
+For development directly on your Kubernetes cluster with live file synchronization:
+
+```bash
+# Deploy first
+displace project deploy --cluster displace-local
+
+# Start dev mode
+displace project dev --local --watch ./src
+```
+
+**Expected output:**
+```
+🔧 Starting development mode for: my-laravel-app
+📋 Template: laravel
+
+🎯 Target: displace-local (local) / namespace: my-laravel-app
+
+📁 Watch paths: [./src]
+🔄 Sync method: hostpath
+
+🚀 Starting file watcher...
+
+✨ Dev mode active! Watching 234 files
+   Press Ctrl+C to stop
+💡 Tips:
+   - View pods: kubectl get pods -n my-laravel-app
+   - View logs: kubectl logs -f -n my-laravel-app -l app=my-laravel-app
+   - Changes are synced automatically when you save files
+```
+
+**When you edit a file:**
+```
+📝 Change detected: src/app/Http/Controllers/HomeController.php (WRITE)
+🔄 Syncing: src/app/Http/Controllers/HomeController.php
+✅ Synced: src/app/Http/Controllers/HomeController.php
+```
+
+Changes appear immediately in your browser - no rebuild required!
+
+### Hot Reloading with Vite
 
 For local development with hot reloading:
 
