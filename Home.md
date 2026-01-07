@@ -47,6 +47,8 @@ $ displace cluster status production --provider aws
 
 ## Getting Started
 
+**New to Displace?** Follow our comprehensive **[Getting Started Guide](Getting-Started)** - a complete tutorial that takes you from zero to a running WordPress site in about 15 minutes.
+
 ### Free Local Development
 
 Local development with Displace is **always free**. You can:
@@ -56,7 +58,7 @@ Local development with Displace is **always free**. You can:
 - Test your configurations
 - Learn the Displace workflow
 
-Get started with our [Quick Start Guide](Quick-Start).
+For quick reference, see the [Quick Start Guide](Quick-Start).
 
 ### Paid Plans for Cloud Deployments
 
@@ -69,15 +71,19 @@ For deployments with cloud providers and advanced project templates, visit [disp
 
 ## Documentation Structure
 
-### Core Concepts
-- [Quick Start Guide](Quick-Start) - Installation and getting started
-- [Providers](Providers) - Infrastructure provider management
-  - [Local Providers](Local-Providers) - Local development with k3d
-  - [Cloud Providers](Cloud-Providers) - AWS, GCP, Azure, and DigitalOcean
-    - [DigitalOcean Setup Guide](DigitalOcean-Setup) - Simplest option for beginners
-    - [AWS Setup Guide](AWS-Setup) - Step-by-step AWS configuration
-    - [GCP Setup Guide](GCP-Setup) - Step-by-step Google Cloud configuration
-- [Application Templates](Templates) - Pre-built application deployments
+### Getting Started
+- [Getting Started Guide](Getting-Started) - Complete tutorial: zero to WordPress in 15 minutes
+- [Quick Start Guide](Quick-Start) - Installation and command reference
+
+### Providers
+- [Local Providers](Local-Providers) - Local development with k3d
+- [Cloud Providers](Cloud-Providers) - AWS, GCP, Azure, and DigitalOcean
+  - [DigitalOcean Setup Guide](DigitalOcean-Setup) - Simplest option for beginners
+  - [AWS Setup Guide](AWS-Setup) - Step-by-step AWS configuration
+  - [GCP Setup Guide](GCP-Setup) - Step-by-step Google Cloud configuration
+
+### Application Templates
+- [Templates Overview](Templates) - Pre-built application deployments
   - [Static Site Template](Static-Site-Template) - High-performance static hosting
   - [Simple PHP Template](SimplePHP-Template) - Lightweight PHP without frameworks
   - [WordPress Template](WordPress-Template) - Complete WordPress deployment
