@@ -244,6 +244,21 @@ displace status                     # Show system status
 displace version                    # Show version info
 displace update                     # Update to latest version
 displace update --check-only        # Check for updates only
+displace uninstall                  # Remove Displace and dependencies
+```
+
+### Template Management
+```bash
+displace template list              # List available templates
+displace template info <name>       # Show template details and variables
+```
+
+### Provider Subcommands (AWS Example)
+```bash
+displace provider aws configure     # Set up AWS credentials
+displace provider aws audit         # Validate AWS configuration
+displace provider aws edit          # Edit AWS settings
+displace provider aws policy        # Show required IAM policy
 ```
 
 ## New Command Reference
@@ -610,6 +625,279 @@ Press Ctrl+C to stop
 - Accessing services without ingress
 - Database connections (MySQL, PostgreSQL)
 - Admin interfaces not exposed publicly
+
+---
+
+### Uninstall
+
+Remove Displace CLI and optionally its installed dependencies:
+
+```bash
+# Uninstall Displace CLI
+displace uninstall
+
+# Uninstall with all installed tools
+displace uninstall --all
+
+# Preview what would be removed
+displace uninstall --dry-run
+```
+
+**Flags:**
+| Flag | Description |
+|------|-------------|
+| `--all` | Also remove installed tools (kubectl, helm, k3d, etc.) |
+| `--dry-run` | Show what would be removed without removing |
+| `--keep-config` | Keep ~/.displace configuration directory |
+
+**Expected output:**
+```
+Displace Uninstaller
+====================
+
+The following will be removed:
+  ✓ Displace CLI binary (/usr/local/bin/displace)
+  ✓ Configuration directory (~/.displace)
+
+Installed tools will be kept:
+  - kubectl, helm, k3d, k9s, terraform
+
+Proceed with uninstall? (y/N): y
+
+Removing Displace CLI...
+  ✓ Removed /usr/local/bin/displace
+  ✓ Removed ~/.displace
+
+Uninstall complete.
+
+Note: Local k3d clusters are still running.
+To remove: k3d cluster delete displace-local
+```
+
+---
+
+### Template Info
+
+Show detailed information about a template including variables and configuration:
+
+```bash
+# Show WordPress template details
+displace template info wordpress
+
+# Show Laravel template details
+displace template info laravel
+```
+
+**Expected output:**
+```
+Template: wordpress
+===================
+
+Description: Production-ready WordPress deployment with MariaDB
+
+Version:     27.0.0
+Source:      github.com/DisplaceTech/displace-template-wordpress
+Tier:        Community (Free)
+
+Components:
+  - WordPress 6.7.1 (PHP 8.3)
+  - MariaDB 11.5
+  - Nginx Ingress
+  - Persistent Storage
+
+Variables:
+  NAME                   DEFAULT        DESCRIPTION
+  ─────────────────────────────────────────────────────────
+  ProjectName            (required)     Project identifier
+  Namespace              (from project) Kubernetes namespace
+  Domain                 (required)     Application domain
+  PHPVersion             8.3            PHP version
+  WordPressVersion       6.7.1          WordPress version
+  WordPressReplicas      1              Number of pods
+  WordPressStorageSize   10Gi           Uploads PVC size
+  MariaDBStorageSize     8Gi            Database PVC size
+  MemoryLimit            512Mi          Container memory limit
+  CPULimit               500m           Container CPU limit
+
+Usage:
+  mkdir my-site && cd my-site
+  displace project init wordpress
+```
+
+---
+
+### Provider AWS Subcommands
+
+Manage AWS provider configuration and credentials:
+
+#### displace provider aws configure
+
+Set up AWS credentials and region:
+
+```bash
+displace provider aws configure
+```
+
+**Expected output:**
+```
+AWS Provider Configuration
+==========================
+
+Enter AWS region [us-west-2]: us-west-2
+Enter AWS profile [default]: default
+
+Validating credentials...
+  ✓ AWS credentials valid
+  ✓ Account ID: 123456789012
+  ✓ IAM User: deploy-user
+
+Checking permissions...
+  ✓ EKS: Full access
+  ✓ EC2: Full access
+  ✓ IAM: Limited access (sufficient)
+
+AWS provider configured successfully!
+
+Next: Create a cluster with:
+  displace cluster create production --provider aws
+```
+
+#### displace provider aws audit
+
+Display current configuration and validate credentials:
+
+```bash
+displace provider aws audit
+```
+
+**Expected output:**
+```
+AWS Provider Audit
+==================
+
+Configuration:
+  Region:      us-west-2
+  Profile:     default
+  Config File: ~/.displace/providers/aws/credentials
+
+Credentials:
+  Status:      ✓ Valid
+  Account ID:  123456789012
+  User ARN:    arn:aws:iam::123456789012:user/deploy-user
+  Expires:     Never (IAM user)
+
+Permissions Check:
+  ✓ eks:CreateCluster
+  ✓ eks:DeleteCluster
+  ✓ eks:DescribeCluster
+  ✓ eks:ListClusters
+  ✓ ec2:CreateVpc
+  ✓ ec2:CreateSubnet
+  ✓ iam:CreateRole
+  ⚠ iam:CreatePolicy (limited - may need manual policy)
+
+Existing Resources:
+  Clusters:    2 (production, staging)
+  VPCs:        1 (displace-vpc)
+
+All checks passed!
+```
+
+#### displace provider aws edit
+
+Edit AWS configuration settings:
+
+```bash
+displace provider aws edit
+```
+
+Opens configuration in your default editor or prompts for changes:
+
+```
+AWS Provider Edit
+=================
+
+Current configuration:
+  Region:  us-west-2
+  Profile: default
+
+Enter new region [us-west-2]: us-east-1
+Enter new profile [default]: production
+
+Configuration updated!
+Run 'displace provider aws audit' to verify.
+```
+
+#### displace provider aws policy
+
+Show the required IAM policy for EKS management:
+
+```bash
+displace provider aws policy
+```
+
+**Expected output:**
+```
+Required IAM Policy for Displace
+================================
+
+Attach this policy to your IAM user or role:
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "eks:*",
+        "ec2:CreateVpc",
+        "ec2:DeleteVpc",
+        "ec2:CreateSubnet",
+        "ec2:DeleteSubnet",
+        "ec2:CreateSecurityGroup",
+        "ec2:DeleteSecurityGroup",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:CreateInternetGateway",
+        "ec2:AttachInternetGateway",
+        "ec2:CreateRouteTable",
+        "ec2:CreateRoute",
+        "ec2:AssociateRouteTable",
+        "ec2:AllocateAddress",
+        "ec2:CreateNatGateway",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeRouteTables",
+        "ec2:DescribeInternetGateways",
+        "ec2:DescribeNatGateways",
+        "ec2:DescribeAddresses",
+        "ec2:CreateTags"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy",
+        "iam:GetRole",
+        "iam:PassRole",
+        "iam:CreateServiceLinkedRole"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+
+Copy this policy and create it in the AWS IAM Console:
+  1. Go to IAM → Policies → Create Policy
+  2. Select JSON tab and paste the above
+  3. Name it "DisplaceEKSManagement"
+  4. Attach to your user/role
+```
 
 ## Next Steps
 
