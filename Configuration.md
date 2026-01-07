@@ -86,19 +86,19 @@ The main user configuration file:
       "status": "running",
       "version": "v1.31.2+k3s1",
       "nodeCount": 1,
-      "createdAt": "2024-11-15T10:30:00Z",
-      "updatedAt": "2024-11-15T10:30:00Z"
+      "createdAt": "2026-01-05T10:30:00Z",
+      "updatedAt": "2026-01-07T10:30:00Z"
     },
     {
       "name": "production",
       "provider": "aws",
       "region": "us-west-2",
       "status": "running",
-      "version": "1.29",
+      "version": "1.32",
       "nodeCount": 3,
       "nodeType": "t3.medium",
-      "createdAt": "2024-11-10T14:00:00Z",
-      "updatedAt": "2024-11-15T08:00:00Z"
+      "createdAt": "2026-01-01T14:00:00Z",
+      "updatedAt": "2026-01-07T08:00:00Z"
     }
   ]
 }
@@ -147,8 +147,8 @@ The project configuration file (`.displace/project.json`):
   "description": "My WordPress blog",
   "template": "wordpress",
   "version": "1.0.0",
-  "createdAt": "2024-11-15T10:30:00Z",
-  "updatedAt": "2024-11-15T14:00:00Z",
+  "createdAt": "2026-01-05T10:30:00Z",
+  "updatedAt": "2026-01-07T14:00:00Z",
   "templateInfo": {
     "name": "wordpress",
     "version": "27.0.0",
@@ -162,7 +162,7 @@ The project configuration file (`.displace/project.json`):
       "namespace": "my-wordpress-site",
       "status": "deployed",
       "version": "1.0.0",
-      "deployedAt": "2024-11-15T12:00:00Z"
+      "deployedAt": "2026-01-06T12:00:00Z"
     },
     "production": {
       "clusterName": "production",
@@ -171,7 +171,7 @@ The project configuration file (`.displace/project.json`):
       "namespace": "my-wordpress-site",
       "status": "deployed",
       "version": "1.0.0",
-      "deployedAt": "2024-11-15T14:00:00Z"
+      "deployedAt": "2026-01-07T14:00:00Z"
     }
   },
   "settings": {
@@ -200,16 +200,16 @@ Project: my-wordpress-site
 
 Template:     wordpress (v27.0.0)
 Namespace:    my-wordpress-site
-Created:      2024-11-15 10:30:00
+Created:      2026-01-05 10:30:00
 
 Deployments:
   displace-local (local)
     Status:    deployed
-    Deployed:  2024-11-15 12:00:00
+    Deployed:  2026-01-06 12:00:00
 
   production (aws/us-west-2)
     Status:    deployed
-    Deployed:  2024-11-15 14:00:00
+    Deployed:  2026-01-07 14:00:00
 ```
 
 ---
@@ -429,7 +429,7 @@ Displace auto-update settings are stored in `~/.displace/update_config.json`:
 {
   "autoUpdateEnabled": true,
   "checkInterval": "1h",
-  "lastCheckAt": "2024-11-15T10:00:00Z",
+  "lastCheckAt": "2026-01-07T10:00:00Z",
   "notifyOnly": false
 }
 ```

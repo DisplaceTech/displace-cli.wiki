@@ -102,8 +102,8 @@ displace auth status
    ✅ simplephp
 
 🎫 Token Information (Cached):
-   Issued: 2024-11-15 10:30:00 UTC
-   Expires: 2024-11-15 22:30:00 UTC
+   Issued: 2026-01-07 10:30:00 UTC
+   Expires: 2026-01-07 22:30:00 UTC
    Valid for: 11h45m
    Version: 1
 ```

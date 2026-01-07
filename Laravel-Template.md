@@ -532,7 +532,7 @@ make backup-db
 
 ```bash
 # Restore from backup
-make restore-db FILE=backups/2024-01-15-143022.sql
+make restore-db FILE=backups/2026-01-07-143022.sql
 ```
 
 ### Direct MySQL Access
