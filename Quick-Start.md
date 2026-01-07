@@ -201,6 +201,8 @@ Common templates include:
 ```bash
 displace project init <template>     # Initialize new project
 displace project deploy              # Deploy to cluster
+displace project status              # Show deployment status
+displace project status --watch      # Live-updating status display
 displace project info                # Show project details
 displace project restart             # Rolling restart of pods
 displace project logs                # View application logs
@@ -335,6 +337,78 @@ displace project deploy --no-push
 3. Pushes to cluster registry (local k3d registry)
 4. Updates manifest image references
 5. Deploys to cluster
+
+### Project Status (Live Watch)
+
+Monitor your deployment in real-time with live-updating status display:
+
+```bash
+# Show current status (single snapshot)
+displace project status
+
+# Watch with live updates (default: 2-second refresh)
+displace project status --watch
+
+# Custom refresh interval (5 seconds)
+displace project status --watch --interval 5
+
+# Watch specific cluster
+displace project status --watch --cluster production
+```
+
+**Flags:**
+| Flag | Short | Default | Description |
+|------|-------|---------|-------------|
+| `--watch` | `-w` | `false` | Enable live-updating display |
+| `--interval` | | `2` | Refresh interval in seconds |
+| `--cluster` | | | Target specific cluster |
+
+**Expected output (watch mode):**
+```
+📊 Project Status: my-wordpress-site                    [Live]
+═══════════════════════════════════════════════════════════════
+Namespace: my-wordpress-site
+Context:   k3d-displace-local
+Updated:   2024-11-15 14:32:05 (every 2s)
+
+PODS
+────────────────────────────────────────────────────────────────
+NAME                              READY   STATUS    RESTARTS   AGE
+✅ wordpress-7d9f8b6c4d-x2k9m     1/1     Running   0          2h
+✅ mariadb-5c8f7b9d6e-p4j2n       1/1     Running   0          2h
+
+SERVICES
+────────────────────────────────────────────────────────────────
+NAME        TYPE        CLUSTER-IP      PORTS
+wordpress   ClusterIP   10.43.128.45    80/TCP
+mariadb     ClusterIP   10.43.192.12    3306/TCP
+
+RECENT EVENTS
+────────────────────────────────────────────────────────────────
+AGE    TYPE     REASON              MESSAGE
+2m     ✅       Scheduled           Successfully assigned...
+2m     ✅       Pulled              Container image already...
+2m     ✅       Created             Created container wordpress
+2m     ✅       Started             Started container wordpress
+
+Press Ctrl+C to exit watch mode
+```
+
+**Status indicators:**
+| Icon | Meaning |
+|------|---------|
+| ✅ | Running/healthy |
+| 🔄 | Starting/creating |
+| ⏳ | Pending |
+| 🛑 | Terminating |
+| ❌ | Error/CrashLoop |
+| ⚠️ | Warning event |
+
+**Use cases:**
+- Live demos and presentations
+- Monitoring deployment rollouts
+- Debugging pod startup issues
+- Watching for crash loops or restarts
 
 ## Next Steps
 
