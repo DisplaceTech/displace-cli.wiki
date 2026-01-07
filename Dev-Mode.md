@@ -2,6 +2,34 @@
 
 Development Mode provides a live file synchronization workflow for rapid iteration during development. It watches for file changes on your local machine and automatically syncs them to running pods in your Kubernetes cluster, eliminating the need for full container rebuilds on every change.
 
+## How It Works
+
+```mermaid
+flowchart LR
+    subgraph local["Local Machine"]
+        editor["Code Editor"]
+        watcher["File Watcher"]
+    end
+
+    subgraph cluster["Kubernetes Cluster"]
+        pod["Running Pod"]
+        app["Application"]
+    end
+
+    editor -->|"Save file"| watcher
+    watcher -->|"Detect change"| sync["Sync Engine"]
+    sync -->|"hostpath/kubectl/configmap"| pod
+    pod --> app
+    app -->|"Hot reload"| browser["Browser"]
+```
+
+**The Development Loop:**
+1. You edit code in your favorite editor
+2. Dev mode detects the file change instantly
+3. Changes sync to running pods (no rebuild needed)
+4. Application picks up changes via hot reload
+5. You see results in your browser immediately
+
 ## Overview
 
 The `displace project dev` command starts a development session that:
@@ -19,7 +47,30 @@ This dramatically speeds up the development cycle by eliminating the build-push-
 ```bash
 # Start dev mode with local k3d cluster (fastest)
 displace project dev --local
+```
 
+**Expected output:**
+```
+🔧 Starting development mode for: my-wordpress-site
+📋 Template: wordpress
+
+🎯 Target: displace-local (local) / namespace: my-wordpress-site
+
+📁 Watch paths: [.]
+🔄 Sync method: hostpath
+
+🚀 Starting file watcher...
+
+✨ Dev mode active! Watching 127 files
+   Press Ctrl+C to stop
+💡 Tips:
+   - View pods: kubectl get pods -n my-wordpress-site
+   - View logs: kubectl logs -f -n my-wordpress-site -l app=my-wordpress-site
+   - Changes are synced automatically when you save files
+```
+
+**Other common commands:**
+```bash
 # Start dev mode with a specific cluster
 displace project dev --cluster my-cluster
 
@@ -33,6 +84,34 @@ displace project dev --cluster my-eks-cluster --sync-method kubectl
 ## Sync Methods
 
 Development mode supports three synchronization methods, each optimized for different scenarios:
+
+```mermaid
+flowchart TB
+    subgraph methods["Sync Method Comparison"]
+        direction LR
+        subgraph hostpath["hostpath"]
+            hp1["Fastest"]
+            hp2["Local k3d only"]
+            hp3["Volume mount"]
+        end
+        subgraph kubectl["kubectl"]
+            kc1["Universal"]
+            kc2["Any cluster"]
+            kc3["kubectl cp"]
+        end
+        subgraph configmap["configmap"]
+            cm1["Config files"]
+            cm2["K8s native"]
+            cm3["ConfigMap update"]
+        end
+    end
+```
+
+| Method | Speed | Cluster Support | Best For |
+|--------|-------|-----------------|----------|
+| `hostpath` | Instant | Local k3d only | Rapid local development |
+| `kubectl` | Fast | Any cluster | Remote/cloud clusters |
+| `configmap` | Fast | Any cluster | Configuration files |
 
 ### 1. Host Path Sync (Default for Local)
 
