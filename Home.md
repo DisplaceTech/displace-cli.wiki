@@ -96,6 +96,7 @@ For deployments with cloud providers and advanced project templates, visit [disp
 
 ### Guides
 - [Docker to Kubernetes](Docker-to-Kubernetes) - Migration guide for Docker Compose users
+- [WordPress Customization](WordPress-Customization) - Themes, plugins, and hot-reload development
 
 ### Infrastructure & Security
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure
