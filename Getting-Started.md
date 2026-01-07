@@ -104,7 +104,7 @@ Displace CLI Installer
 =======================
 
 Detecting system... Linux x86_64
-Downloading displace v1.2.1...
+Downloading displace v1.3.1...
 Installing to /usr/local/bin/displace...
 Installation complete!
 
@@ -120,7 +120,7 @@ curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/insta
 
 **Install specific version:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/install.sh | bash -s -- --version v1.2.1
+curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/install.sh | bash -s -- --version v1.3.1
 ```
 
 ### Verify Installation
@@ -132,9 +132,9 @@ displace version
 **Expected output:**
 ```
 Displace CLI
-  Version:    1.2.1
-  Build Date: 2024-11-15
-  Go Version: go1.22.0
+  Version:    1.3.1
+  Build Date: 2026-01-07
+  Go Version: go1.23.0
   Platform:   linux/amd64
 ```
 
@@ -246,7 +246,7 @@ displace status
 Displace System Status
 ======================
 
-CLI Version: 1.2.1
+CLI Version: 1.3.1
 
 Tools:
   ✓ docker      27.3.1
