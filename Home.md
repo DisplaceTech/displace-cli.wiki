@@ -106,8 +106,8 @@ For deployments with cloud providers and advanced project templates, visit [disp
 ### Advanced Topics
 - [Authentication](Authentication) - API keys, subscription tiers, and login
 - [Monitoring](Monitoring) - Prometheus, Grafana, and Alertmanager
-- Project Configuration *(coming soon)*
-- Security and Best Practices *(coming soon)*
+- [Configuration](Configuration) - Project and user configuration options
+- [Security](Security) - Security best practices and hardening
 
 ## Community and Support
 
