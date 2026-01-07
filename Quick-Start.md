@@ -470,6 +470,147 @@ Press Ctrl+C to exit watch mode
 - Debugging pod startup issues
 - Watching for crash loops or restarts
 
+---
+
+### Project Logs
+
+View and stream logs from your deployed application:
+
+```bash
+# View recent logs
+displace project logs
+
+# Stream logs in real-time
+displace project logs --follow
+
+# Show last 100 lines
+displace project logs --tail 100
+
+# View logs from specific container
+displace project logs --container php-fpm
+
+# View logs from previous container instance
+displace project logs --previous
+
+# Show logs from last hour
+displace project logs --since 1h
+
+# Include timestamps
+displace project logs --timestamps
+
+# View logs from all pods
+displace project logs --all
+```
+
+**Flags:**
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--follow` | `-f` | Stream logs in real-time |
+| `--tail` | | Number of lines from end (0 = all) |
+| `--container` | `-c` | Target specific container |
+| `--cluster` | | Target cluster (auto-detected) |
+| `--all` | | View logs from all pods |
+| `--previous` | `-p` | Logs from previous container instance |
+| `--since` | | Show logs since duration (1h, 30m, 5s) |
+| `--timestamps` | | Include timestamps in output |
+
+**Expected output:**
+```
+Streaming logs from: my-wordpress-site/wordpress-7d9f8b6c4d-x2k9m
+
+[php-fpm] 172.17.0.1 - - [15/Nov/2024:14:32:05 +0000] "GET / HTTP/1.1" 200 4523
+[php-fpm] 172.17.0.1 - - [15/Nov/2024:14:32:06 +0000] "GET /wp-admin/ HTTP/1.1" 302 0
+[nginx] 2024/11/15 14:32:07 [notice] upstream response time: 0.045s
+```
+
+---
+
+### Project Shell
+
+Open an interactive shell in a running application container:
+
+```bash
+# Open shell (tries bash, falls back to sh)
+displace project shell
+
+# Shell into specific container
+displace project shell --container nginx
+
+# Run a single command
+displace project shell --command "ls -la /var/www/html"
+
+# Target specific cluster
+displace project shell --cluster production
+```
+
+**Flags:**
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--container` | `-c` | Target specific container |
+| `--cluster` | | Target cluster (auto-detected) |
+| `--command` | | Run command instead of interactive shell |
+
+**Expected output:**
+```
+Connecting to: my-wordpress-site/wordpress-7d9f8b6c4d-x2k9m
+
+root@wordpress-7d9f8b6c4d-x2k9m:/var/www/html#
+```
+
+**Use cases:**
+- Debugging application issues
+- Running one-off commands (migrations, cache clear)
+- Inspecting file system
+- Testing network connectivity
+
+---
+
+### Project Port-Forward
+
+Forward a local port to your deployed application service:
+
+```bash
+# Auto-detect service and port
+displace project port-forward
+
+# Specify port mapping (local:remote)
+displace project port-forward 8080:80
+
+# Forward to specific service
+displace project port-forward --service wordpress
+
+# Bind to all interfaces (network accessible)
+displace project port-forward --address 0.0.0.0
+
+# Custom local port only
+displace project port-forward --local-port 3000
+```
+
+**Flags:**
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--local-port` | `-l` | Local port (default: same as remote) |
+| `--remote-port` | `-r` | Remote service port (auto-detected) |
+| `--cluster` | | Target cluster (auto-detected) |
+| `--service` | `-s` | Service name (auto-detected) |
+| `--address` | | Bind address (default: localhost) |
+
+**Expected output:**
+```
+Port forwarding: localhost:8080 → wordpress-service:80
+
+Forwarding from 127.0.0.1:8080 -> 80
+Forwarding from [::1]:8080 -> 80
+
+Press Ctrl+C to stop
+```
+
+**Use cases:**
+- Local development and testing
+- Accessing services without ingress
+- Database connections (MySQL, PostgreSQL)
+- Admin interfaces not exposed publicly
+
 ## Next Steps
 
 Now that you have Displace running locally:

@@ -4,6 +4,32 @@ Cloudflare Tunnel provides secure, authenticated ingress to your Kubernetes serv
 
 ## What is Cloudflare Tunnel?
 
+```mermaid
+flowchart LR
+    subgraph internet["Internet"]
+        user["User Browser"]
+    end
+
+    subgraph cloudflare["Cloudflare Edge"]
+        edge["Cloudflare PoP"]
+        access["Cloudflare Access<br/>(Zero Trust)"]
+        waf["WAF & DDoS<br/>Protection"]
+    end
+
+    subgraph cluster["Your Kubernetes Cluster"]
+        tunnel["cloudflared<br/>Pod"]
+        svc["Your Service"]
+        app["Application<br/>Pod"]
+    end
+
+    user -->|"HTTPS"| edge
+    edge --> waf
+    waf --> access
+    access -->|"Encrypted Tunnel"| tunnel
+    tunnel -->|"Internal Traffic"| svc
+    svc --> app
+```
+
 Cloudflare Tunnel creates an encrypted connection between your Kubernetes cluster and Cloudflare's edge network, enabling you to:
 
 - **Expose services securely** without opening firewall ports or public IP addresses
@@ -44,6 +70,16 @@ displace cluster bootstrap production --provider aws --cloudflared
 ```
 
 ## Configuration
+
+```mermaid
+flowchart TB
+    subgraph setup["Setup Process"]
+        A["1. Create Tunnel<br/>in Cloudflare Dashboard"] --> B["2. Get Credentials<br/>(AccountTag, TunnelID, TunnelSecret)"]
+        B --> C["3. Update K8s Secret<br/>cloudflared-credentials"]
+        C --> D["4. Restart cloudflared<br/>Pods"]
+        D --> E["5. Configure Public<br/>Hostnames"]
+    end
+```
 
 After installation, cloudflared requires configuration with your Cloudflare tunnel credentials.
 

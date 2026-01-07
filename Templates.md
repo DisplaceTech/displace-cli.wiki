@@ -4,6 +4,24 @@ Application templates provide pre-built, production-ready deployment configurati
 
 ## Overview
 
+```mermaid
+flowchart LR
+    subgraph templates["Available Templates"]
+        static["static<br/>Static Sites"]
+        php["simplephp<br/>PHP Apps"]
+        wp["wordpress<br/>CMS"]
+        laravel["laravel<br/>Framework"]
+    end
+
+    subgraph workflow["Template Workflow"]
+        init["displace project init"] --> config["Configure Variables"]
+        config --> generate["Generate Project"]
+        generate --> deploy["displace project deploy"]
+    end
+
+    templates --> init
+```
+
 Displace templates solve the "blank page" problem by providing:
 
 - **Production-Ready Configurations**: Tested and optimized for real-world use
@@ -54,6 +72,20 @@ All templates include:
 - **Secure Defaults**: Security-focused default configurations
 
 ## Available Templates
+
+```mermaid
+flowchart TB
+    start["What are you building?"] --> q1{"Need a database?"}
+
+    q1 -->|"No"| q2{"Dynamic content?"}
+    q1 -->|"Yes"| q3{"PHP framework?"}
+
+    q2 -->|"No"| static["✨ static<br/>HTML/CSS/JS sites"]
+    q2 -->|"Yes (PHP)"| simplephp["✨ simplephp<br/>Simple PHP apps"]
+
+    q3 -->|"Laravel"| laravel["✨ laravel<br/>Full framework"]
+    q3 -->|"WordPress/None"| wordpress["✨ wordpress<br/>CMS & custom PHP"]
+```
 
 ### Core Templates
 
