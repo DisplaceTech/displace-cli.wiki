@@ -4,15 +4,15 @@ Welcome to the Displace CLI – a powerful infrastructure management tool that s
 
 ## What is Displace?
 
-Displace is a modern CLI tool designed to **automate Kubernetes deployments and make infrastructure management simple**. Whether you're deploying to AWS, GCP, Azure, or your own bare metal servers, Displace provides a unified experience with powerful features for modern infrastructure.
+Displace is a modern CLI tool designed to **automate Kubernetes deployments and make infrastructure management simple**. Whether you're deploying to AWS, GCP, DigitalOcean, or running locally with k3d, Displace provides a unified experience with powerful features for modern infrastructure.
 
 ### Key Features
 
-- **🌐 Multi-Cloud Support**: Deploy to AWS, GCP, Azure, or any other cloud provider with the same command
-- **🔧 Bare Metal Ready**: Run on your own hardware with the same experience as cloud environments
-- **🚀 GitOps Integration**: Connect your Git repositories for continuous deployment workflows
-- **📊 Robust Monitoring**: Built-in metrics, logging, and alerting for complete observability
-- **🔒 Security First**: Role-based access control, Cloudflare Tunnel integration, and automated security scanning
+- **🌐 Multi-Cloud Support**: Deploy to AWS, GCP, DigitalOcean, or local k3d clusters with the same commands
+- **🔧 Local Development**: Free local Kubernetes clusters for development and testing
+- **📊 Robust Monitoring**: Built-in Prometheus, Grafana, and Alertmanager for complete observability
+- **🔒 Security First**: Cloudflare Tunnel integration, secrets management, and security best practices
+- **🚀 SRE Operations**: Rolling restarts, rollbacks, metrics, alerts, and runbooks built-in
 - **⚡ Powerful CLI**: Accomplish complex tasks with simple, intuitive commands
 
 ## Core Commands
@@ -101,6 +101,9 @@ For deployments with cloud providers and advanced project templates, visit [disp
 ### Infrastructure & Security
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
+
+### Reference
+- [Changelog](Changelog) - Version history and release notes
 - [Roadmap](Roadmap) - Planned features and CLI development
 
 ### Advanced Topics
