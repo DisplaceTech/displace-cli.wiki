@@ -94,6 +94,9 @@ For deployments with cloud providers and advanced project templates, visit [disp
 - [Container Registry](Container-Registry) - In-cluster image storage and management
 - [Registry Commands](Registry) - CLI reference for registry operations
 
+### Guides
+- [Docker to Kubernetes](Docker-to-Kubernetes) - Migration guide for Docker Compose users
+
 ### Infrastructure & Security
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress without exposing infrastructure
 - [Troubleshooting](Troubleshooting) - Common issues and solutions
