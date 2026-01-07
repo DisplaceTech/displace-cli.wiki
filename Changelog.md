@@ -16,13 +16,7 @@ Each version entry includes:
 ## [v1.3.1](https://github.com/DisplaceTech/displace/releases/tag/v1.3.1)
 **Released:** January 7, 2026
 
-### Why Upgrade?
-Patch release with CI/CD improvements. Upgrade if you're contributing to Displace or running the test suite in environments without Docker.
-
-### Bug Fixes
-- Fixed Go version compatibility in CI pipeline
-- Made test coverage reporting more robust
-- Skip registry integration tests when Docker/k3d is unavailable
+Internal fixes for CI/CD and test robustness.
 
 ---
 
