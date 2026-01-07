@@ -104,10 +104,10 @@ For deployments with cloud providers and advanced project templates, visit [disp
 - [Roadmap](Roadmap) - Planned features and CLI development
 
 ### Advanced Topics
-- Authentication and API Keys
-- Project Configuration
-- Monitoring and Observability
-- Security and Best Practices
+- [Authentication](Authentication) - API keys, subscription tiers, and login
+- [Monitoring](Monitoring) - Prometheus, Grafana, and Alertmanager
+- Project Configuration *(coming soon)*
+- Security and Best Practices *(coming soon)*
 
 ## Community and Support
 
