@@ -134,7 +134,7 @@ displace version
 Displace CLI
   Version:    1.3.1
   Build Date: 2026-01-07
-  Go Version: go1.23.0
+  Go Version: go1.25.7
   Platform:   linux/amd64
 ```
 
