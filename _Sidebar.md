@@ -5,6 +5,7 @@
 ### Getting Started
 - [Getting Started Guide](Getting-Started)
 - [Quick Start](Quick-Start)
+- [MCP Server](MCP-Server)
 
 ### Providers
 - [Local Providers](Local-Providers)
