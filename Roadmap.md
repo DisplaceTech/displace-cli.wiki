@@ -2,14 +2,14 @@
 
 This page outlines the development status and planned features for the Displace CLI. Features are prioritized based on user feedback and development goals.
 
-> **Current Version**: v1.3.1 (January 2026)
+> **Current Version**: v2.0.0 (March 2026)
 > **Note**: Roadmap items are subject to change based on community feedback and development priorities.
 
 ---
 
-## Recently Completed (v1.3.0)
+## Recently Completed (v2.0.0)
 
-The v1.3.0 release delivered comprehensive SRE (Site Reliability Engineering) features, transforming Displace from a deployment tool into a complete operations platform.
+The v2.0.0 release marks the v2 pivot: dual-interface architecture (CLI + MCP server), build-from-source WordPress templates, official MariaDB images, and a consulting-focused portal redesign.
 
 ### Core Operations Commands
 
@@ -169,6 +169,7 @@ For detailed release notes, see the [Changelog](Changelog).
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| v2.0.0 | Mar 2026 | Dual-interface (CLI + MCP), WordPress build-from-source, official MariaDB, consulting-focused portal redesign |
 | v1.3.1 | Jan 2026 | Internal CI/CD fixes |
 | v1.3.0 | Jan 2026 | SRE features, dev mode, Laravel/SimplePHP templates |
 | v1.2.x | Nov 2025 | Cloudflare Tunnel support |

@@ -6,9 +6,9 @@ Displace uses API key authentication to manage access to cloud providers, premiu
 
 ```mermaid
 flowchart LR
-    subgraph free["Free (No Login)"]
+    subgraph community["Community (no login)"]
         local["Local k3d clusters"]
-        wp_free["WordPress template"]
+        wp_free["All templates"]
     end
 
     subgraph paid["Authenticated (API Key)"]
@@ -17,7 +17,7 @@ flowchart LR
         support["Priority support"]
     end
 
-    user["User"] -->|"No login"| free
+    user["User"] -->|"No login"| community
     user -->|"displace auth login"| paid
 ```
 
@@ -51,7 +51,7 @@ Validating API key...
 
 ✓ Successfully logged in as John Smith (john@example.com)
   Company: Acme Corp
-  Subscription: Maker (active)
+  Subscription: Professional (active)
   Available providers: local, aws, gcp, digitalocean
   Available templates: wordpress, laravel, static, simplephp
 
@@ -81,7 +81,7 @@ displace auth status
    Company: Acme Corp
 
 💳 Subscription Details:
-   Tier: Maker
+   Tier: Professional
    Status: Active
    Active: true
    Data Source: Stripe API (real-time)
@@ -202,14 +202,14 @@ displace auth login
 flowchart TB
     subgraph tiers["Subscription Tiers"]
         community["Community<br/>(Free)"]
-        hobbyist["Hobbyist<br/>($X/month)"]
-        maker["Maker<br/>($X/month)"]
-        founder["Founder<br/>($X/month)"]
+        starter["Starter<br/>($29/mo per cluster)"]
+        professional["Professional<br/>($79/mo per cluster)"]
+        founder["Founder<br/>($499/mo flat)"]
     end
 
-    community -->|"Upgrade"| hobbyist
-    hobbyist -->|"Upgrade"| maker
-    maker -->|"Upgrade"| founder
+    community -->|"Upgrade"| starter
+    starter -->|"Upgrade"| professional
+    professional -->|"Upgrade"| founder
 ```
 
 ### Community Plan (Free)
@@ -220,7 +220,7 @@ flowchart TB
 |---------|--------|
 | Local k3d clusters | ✅ Unlimited |
 | Cloud providers | ❌ None |
-| Templates | WordPress only |
+| Templates | All templates |
 | Support | Community |
 
 **Best for:** Learning Kubernetes, local development, testing.
@@ -232,7 +232,7 @@ displace project init wordpress
 displace project deploy --cluster displace-local
 ```
 
-### Hobbyist Plan
+### Starter Plan
 
 **Single cloud provider.**
 
@@ -243,14 +243,14 @@ displace project deploy --cluster displace-local
 | Templates | All templates |
 | Support | Email |
 
-**Provider Lock:** Once you deploy to a cloud provider (e.g., AWS), you're locked to that provider on the Hobbyist plan.
+**Provider Lock:** Once you deploy to a cloud provider (e.g., AWS), you're locked to that provider on the Starter plan.
 
 ```
-⚠️  You're currently locked to the aws provider (Hobbyist tier).
+⚠️  You're currently locked to the aws provider (Starter tier).
 To use other cloud providers, upgrade to a higher tier.
 ```
 
-### Maker Plan
+### Professional Plan
 
 **Multiple cloud providers.**
 
@@ -280,8 +280,8 @@ To use other cloud providers, upgrade to a higher tier.
 
 ## Provider Access by Tier
 
-| Provider | Community | Hobbyist | Maker | Founder |
-|----------|-----------|----------|-------|---------|
+| Provider | Community | Starter | Professional | Founder |
+|----------|-----------|---------|--------------|---------|
 | **local** (k3d) | ✅ | ✅ | ✅ | ✅ |
 | **aws** (EKS) | ❌ | ✅* | ✅ | ✅ |
 | **gcp** (GKE) | ❌ | ✅* | ✅ | ✅ |
@@ -290,18 +290,18 @@ To use other cloud providers, upgrade to a higher tier.
 | **linode** (LKE) | ❌ | ❌ | ✅ | ✅ |
 | **vultr** (VKE) | ❌ | ❌ | ✅ | ✅ |
 
-*\* Hobbyist is locked to first provider used*
+*\* Starter is locked to first provider used*
 
 ---
 
 ## Template Access by Tier
 
-| Template | Community | Hobbyist+ |
-|----------|-----------|-----------|
+| Template | Community | Starter+ |
+|----------|-----------|----------|
 | **wordpress** | ✅ | ✅ |
-| **static** | ❌ | ✅ |
-| **simplephp** | ❌ | ✅ |
-| **laravel** | ❌ | ✅ |
+| **static** | ✅ | ✅ |
+| **simplephp** | ✅ | ✅ |
+| **laravel** | ✅ | ✅ |
 
 Check available templates:
 ```bash
@@ -377,7 +377,7 @@ Refresh your entitlements when:
 
 ## Common Workflows
 
-### First-Time Setup (Free User)
+### First-Time Setup (Community User)
 
 ```bash
 # Install Displace
@@ -449,11 +449,11 @@ displace auth status
 
 ### "You're locked to the X provider"
 
-**Cause:** Hobbyist tier is locked after first cloud deployment.
+**Cause:** Starter tier is locked after first cloud deployment.
 
 **Solution:**
 - Continue using the locked provider, OR
-- Upgrade to Maker tier for multiple providers
+- Upgrade to Professional tier for multiple providers
 
 ### Cache Shows Wrong Subscription
 

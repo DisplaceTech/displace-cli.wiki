@@ -27,7 +27,7 @@ chmod +x install.sh
 
 **Install specific version:**
 ```bash
-./install.sh --version v1.0.0
+./install.sh --version v2.0.0
 ```
 
 **Install to user directory (no sudo required):**
@@ -136,7 +136,7 @@ kubectl port-forward -n monitoring svc/grafana 3000:80
 
 Visit http://grafana.local.displace.tech:3000 (admin/admin) to view metrics and logs.
 
-## Authentication (Optional for Free Local Use)
+## Authentication (Optional for Community Local Use)
 
 For cloud deployments and advanced features, authenticate with your Displace account:
 
@@ -150,21 +150,21 @@ displace auth status
 
 ### Subscription Tier Features
 
-| Feature | Free | Hobbyist ($9/mo) | Maker ($29/mo) | Founder's Circle ($99/mo) |
-|---------|------|------------------|----------------|---------------------------|
+| Feature | Community (Free) | Starter ($29/mo per cluster) | Professional ($79/mo per cluster) | Founder ($499/mo flat) |
+|---------|------------------|------------------------------|-----------------------------------|-------------------------|
 | **Local Development** | ✅ Full | ✅ Full | ✅ Full | ✅ Full |
-| **AWS Provider** | ❌ No | ✅ Limited* | ✅ 2 Providers | ✅ Unlimited |
-| **Core Templates** | ✅ All | ✅ All | ✅ All | ✅ All |
-| **Specialized Templates** | ❌ No | ✅ Limited | ✅ All | ✅ All |
-| **Enterprise Templates** | ❌ No | ❌ No | ✅ All | ✅ All |
+| **Cloud providers** | ❌ No | ✅ Limited* | ✅ Multiple | ✅ Unlimited |
+| **Templates** | ✅ All | ✅ All | ✅ All | ✅ All |
 | **Team Features** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
 | **Support** | Community | Community | Email/Chat | Priority |
+
+*\* Starter is locked to the first cloud provider you use.*
 
 Visit [displace.tech](https://displace.tech) to create an account and choose your subscription tier.
 
 ## Cloud Provider Setup (Requires Subscription)
 
-### AWS Example (Hobbyist+ Required)
+### AWS Example (Starter+ Required)
 
 ```bash
 # Authenticate with Displace first
@@ -700,7 +700,7 @@ Source:      github.com/DisplaceTech/displace-template-wordpress
 Tier:        Community (Free)
 
 Components:
-  - WordPress 6.7.1 (PHP 8.3)
+  - WordPress 6.9.4 (PHP 8.3)
   - MariaDB 11.5
   - Nginx Ingress
   - Persistent Storage
@@ -712,7 +712,7 @@ Variables:
   Namespace              (from project) Kubernetes namespace
   Domain                 (required)     Application domain
   PHPVersion             8.3            PHP version
-  WordPressVersion       6.7.1          WordPress version
+  WordPressVersion       6.9.4          WordPress version
   WordPressReplicas      1              Number of pods
   WordPressStorageSize   10Gi           Uploads PVC size
   MariaDBStorageSize     8Gi            Database PVC size

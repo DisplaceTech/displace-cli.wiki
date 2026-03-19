@@ -204,7 +204,7 @@ make deploy
 ```
 Building WordPress Docker image...
   PHP Version: 8.3
-  WordPress Version: 6.7.1
+  WordPress Version: 6.9.4
   Image: my-wordpress-site:latest
 [+] Building 45.2s (12/12) FINISHED
 ✓ Build completed!
@@ -388,11 +388,11 @@ make build
 ```
 Building WordPress Docker image...
   PHP Version: 8.3
-  WordPress Version: 6.7.1
+  WordPress Version: 6.9.4
   Image: my-wordpress-site:latest
 
 [+] Building 52.3s (15/15) FINISHED
- => [wordpress-source] Downloading WordPress 6.7.1...
+ => [wordpress-source] Downloading WordPress 6.9.4...
  => [production] Installing PHP extensions...
  => [production] COPY themes/ /var/www/html/wp-content/themes/
  => [production] COPY plugins/ /var/www/html/wp-content/plugins/

@@ -356,7 +356,7 @@ volumes:
 **Use specific tags (not latest):**
 ```yaml
 # Good
-image: wordpress:6.7.1-php8.3-fpm-alpine
+image: wordpress:6.9.4-php8.3-fpm-alpine
 
 # Avoid
 image: wordpress:latest

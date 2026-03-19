@@ -58,17 +58,17 @@ This guide covers common issues and solutions when using the Displace CLI, with 
 
 **Root Causes & Solutions:**
 
-#### Free Tier Limitations
+#### Community Tier Limitations
 **Error:** `❌ Access to 'aws' provider requires a paid Displace account.`
 
-**Solution:** Free tier users can only access local clusters:
+**Solution:** Community tier users can only access local clusters:
 - Use local clusters for development: `displace install`
-- Upgrade to Hobbyist tier for cloud access: [displace.tech](https://displace.tech)
+- Upgrade to Starter tier for cloud access: [displace.tech](https://displace.tech)
 
-#### Hobbyist Provider Lock-In
-**Error:** `❌ Provider 'gcp' not available. You're locked to 'aws' on the Hobbyist tier.`
+#### Starter Provider Lock-In
+**Error:** `❌ Provider 'gcp' not available. You're locked to 'aws' on the Starter tier.`
 
-**Explanation:** Hobbyist tier users are locked to their first cloud provider used.
+**Explanation:** Starter tier users are locked to their first cloud provider used.
 
 **Solutions:**
 1. **Use your locked provider:**
@@ -77,17 +77,17 @@ This guide covers common issues and solutions when using the Displace CLI, with 
    displace cluster create myapp --provider aws  # Use locked provider
    ```
 
-2. **Upgrade to Maker tier** for multi-provider access: [displace.tech](https://displace.tech)
+2. **Upgrade to Professional tier** for multi-provider access: [displace.tech](https://displace.tech)
 
 ### Problem: Template access denied
 
 **Symptoms:**
 - `❌ Template 'wordpress' not available on your current tier`
-- Template commands fail for Free tier users
+- Template commands fail for Community tier users
 
 **Solution:**
-- **Free tier:** Only local clusters supported, no templates
-- **Upgrade to Hobbyist or higher** for template access: [displace.tech](https://displace.tech)
+- **Community tier:** Local clusters and all templates included
+- **Upgrade to Starter or higher** for cloud provider access: [displace.tech](https://displace.tech)
 
 ## Provider Configuration Issues
 
@@ -190,9 +190,9 @@ This guide covers common issues and solutions when using the Displace CLI, with 
    ```
 
 2. **Use accessible providers only:**
-   - Free: `--provider local`
-   - Hobbyist: Use your locked provider
-   - Maker/Founder: Any provider
+   - Community: `--provider local`
+   - Starter: Use your locked provider
+   - Professional/Founder: Any provider
 
 3. **Create local cluster for development:**
    ```bash
@@ -339,11 +339,11 @@ displace --verbose [failing-command]
 
 ### Access by Tier
 
-| Feature | Free | Hobbyist | Maker/Founder |
-|---------|------|----------|---------------|
+| Feature | Community | Starter | Professional/Founder |
+|---------|-----------|---------|------------------------|
 | Local clusters | ✅ | ✅ | ✅ |
 | Cloud providers | ❌ | ✅ (1 provider) | ✅ (All providers) |
-| Templates | ❌ | ✅ | ✅ |
+| Templates | ✅ | ✅ | ✅ |
 | Destroy operations | ✅ | ✅ | ✅ |
 
 ### Common Commands

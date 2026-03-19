@@ -104,7 +104,7 @@ Displace CLI Installer
 =======================
 
 Detecting system... Linux x86_64
-Downloading displace v1.3.1...
+Downloading displace v2.0.0...
 Installing to /usr/local/bin/displace...
 Installation complete!
 
@@ -120,7 +120,7 @@ curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/insta
 
 **Install specific version:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/install.sh | bash -s -- --version v1.3.1
+curl -sSL https://raw.githubusercontent.com/displacetech/displace-cli/main/install.sh | bash -s -- --version v2.0.0
 ```
 
 ### Verify Installation
@@ -132,7 +132,7 @@ displace version
 **Expected output:**
 ```
 Displace CLI
-  Version:    1.3.1
+  Version:    2.0.0
   Build Date: 2026-01-07
   Go Version: go1.25.7
   Platform:   linux/amd64
@@ -246,7 +246,7 @@ displace status
 Displace System Status
 ======================
 
-CLI Version: 1.3.1
+CLI Version: 2.0.0
 
 Tools:
   ✓ docker      27.3.1
@@ -400,8 +400,8 @@ Domain:       my-site.local
 Status:       Not deployed
 
 Components:
-  - WordPress (bitnami/wordpress:6.8.2)
-  - MariaDB (bitnami/mariadb:11.5.2)
+  - WordPress (custom build, WP 6.9.4 / PHP 8.3)
+  - MariaDB (mariadb:11.5)
 
 Manifests:
   ✓ manifests/01-namespace.yaml
@@ -448,7 +448,7 @@ Deployment complete!
 
 Access your site:
   Local URL: http://my-site.local.displace.tech
-  Port Forward: kubectl port-forward -n my-wordpress-site svc/wordpress-service 8080:80
+  Port Forward: displace project port-forward 8080:80
 ```
 
 ### Watch Deployment Progress
@@ -500,7 +500,7 @@ Services:
 
 Access:
   URL: http://my-site.local.displace.tech
-  Port Forward: kubectl port-forward -n my-wordpress-site svc/wordpress-service 8080:80
+  Port Forward: displace project port-forward 8080:80
 ```
 
 ---
@@ -522,7 +522,7 @@ Open this URL in your browser.
 If the local domain doesn't work, use port forwarding:
 
 ```bash
-kubectl port-forward -n my-wordpress-site svc/wordpress-service 8080:80
+displace project port-forward 8080:80
 ```
 
 **Expected output:**
@@ -553,8 +553,8 @@ flowchart LR
 
 ### Verify Everything Works
 
-- **Frontend:** Visit `http://my-site.local.displace.tech` (or `localhost:8080`)
-- **Admin Panel:** Visit `http://my-site.local.displace.tech/wp-admin/`
+- **Frontend:** Visit `http://my-site.local.displace.tech`, or run `displace project port-forward 8080:80` and visit `http://localhost:8080`
+- **Admin Panel:** Visit `http://my-site.local.displace.tech/wp-admin/` (or `http://localhost:8080/wp-admin/` after `displace project port-forward 8080:80`)
 - **Check Logs:** `kubectl logs -n my-wordpress-site -l app.kubernetes.io/name=wordpress`
 
 ---
@@ -689,7 +689,7 @@ kubectl get pods -n my-wordpress-site
 kubectl get svc -n my-wordpress-site
 
 # Test port forward
-kubectl port-forward -n my-wordpress-site svc/wordpress-service 8080:80
+displace project port-forward 8080:80
 ```
 
 **Database connection errors**

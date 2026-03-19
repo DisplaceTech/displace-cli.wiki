@@ -13,6 +13,47 @@ Each version entry includes:
 
 ---
 
+## [v2.0.0](https://github.com/DisplaceTech/displace-cli/releases/tag/v2.0.0)
+**Released:** March 2026
+
+### Why Upgrade?
+**Major release** introducing the dual-interface architecture (CLI + MCP server), build-from-source templates, and a complete overhaul of container image dependencies. This is the foundation for AI-assisted Kubernetes operations.
+
+### New Features
+
+- **MCP Server** — `displace mcp serve` starts a JSON-RPC 2.0 server over stdio that any MCP-compatible AI client (Cursor, Claude Code, VS Code, Windsurf) can connect to. 18 tools across 4 license tiers. See [MCP Server](MCP-Server).
+- **Build-from-Source WordPress Template** — WordPress is now built from a multi-stage Dockerfile using official PHP and WordPress sources instead of Bitnami images. MariaDB uses the official `mariadb:11.5` image. Template version 27.1.0.
+- **WordPress 6.9.4** — Default WordPress version bumped to the latest security release.
+- **License Tier Gating** — MCP tools are dynamically registered based on subscription tier (Community, Starter, Professional, Founder).
+- **Registry Endpoint Fix** — Cluster-internal image references now use port 5000 (k3d internal) instead of the host-mapped port, fixing ImagePullBackOff errors.
+- **Auto Network Connect** — Deploy command automatically connects the k3d registry to the cluster's Docker network.
+- **Smart Port-Forward** — `displace project port-forward` now prefers web-facing services over database backends.
+
+### Breaking Changes
+
+- **Bitnami images removed** — WordPress and MariaDB templates no longer use Bitnami container images. Existing projects initialized with v1.x templates should re-initialize.
+- **Environment variables changed** — MariaDB uses `MYSQL_*` env vars (official image convention) instead of `MARIADB_*` (Bitnami convention).
+- **Template data mount paths changed** — MariaDB: `/var/lib/mysql` (was `/bitnami/mariadb`). WordPress: `/var/www/html` (was `/bitnami/wordpress`).
+
+### Improvements
+
+- Graceful MCP server shutdown on Ctrl+C (no JSON parse errors, no extra Enter required)
+- MCP startup banner shows version, tier, transport, and shutdown hint
+- `RegistryInfo` now tracks both host and cluster-internal endpoints
+- Registry status display shows both host and cluster endpoints
+- Template registry version displayed in init output matches the actual downloaded release
+
+### Bug Fixes
+
+- Fixed pricing toggle on portal pricing page (DaisyUI style conflict)
+- Fixed contact CTAs to use formal `/contact` form instead of `mailto` links
+- Fixed footer inconsistencies between landing page and inner pages
+- Fixed CLI version showing 1.4.1 instead of 2.0.0
+- Fixed WordPress template using hardcoded `change-me` database passwords
+- Fixed `WORDPRESS_HOME`/`WORDPRESS_SITEURL` causing redirects during local port-forward
+
+---
+
 ## [v1.3.1](https://github.com/DisplaceTech/displace/releases/tag/v1.3.1)
 **Released:** January 7, 2026
 
@@ -263,7 +304,8 @@ curl -sSL https://get.displace.sh | bash
 
 | Version | Kubernetes | Docker | Notes |
 |---------|------------|--------|-------|
-| v1.3.x | 1.28-1.32 | 20.10+ | Current stable |
+| v2.0.x | 1.28-1.32 | 20.10+ | **Current stable** — CLI + MCP dual interface |
+| v1.3.x | 1.28-1.32 | 20.10+ | Final v1 release |
 | v1.2.x | 1.28-1.31 | 20.10+ | Cloudflare Tunnel support |
 | v1.1.x | 1.28-1.30 | 20.10+ | Enhanced cluster management |
 | v1.0.x | 1.28-1.29 | 20.10+ | Initial stable release |

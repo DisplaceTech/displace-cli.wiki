@@ -244,7 +244,7 @@ REGISTRY_URL=k3d-displace-registry:5000
 
 # Version Configuration
 PHP_VERSION=8.3
-WORDPRESS_VERSION=6.7.1
+WORDPRESS_VERSION=6.9.4
 ```
 
 ### Using Credentials in Makefile
@@ -337,7 +337,7 @@ Each template defines its own variables during `displace project init`.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PHPVersion` | `8.3` | PHP version |
-| `WordPressVersion` | `6.7.1` | WordPress version |
+| `WordPressVersion` | `6.9.4` | WordPress version |
 | `WordPressReplicas` | `1` | Number of WordPress pods |
 | `WordPressStorageSize` | `10Gi` | Uploads PVC size |
 | `MariaDBStorageSize` | `8Gi` | Database PVC size |
