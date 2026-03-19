@@ -4,16 +4,10 @@ Displace ships a built-in **MCP (Model Context Protocol) server** that lets AI c
 
 ## How It Works
 
-```
-┌──────────────────────┐       stdio (JSON-RPC 2.0)       ┌──────────────────────┐
-│   AI Client          │◄────────────────────────────────►│   displace mcp serve │
-│   (Cursor, Claude,   │                                   │                      │
-│    VS Code, etc.)    │                                   │   core engine        │
-└──────────────────────┘                                   └──────────┬───────────┘
-                                                                      │
-                                                           ┌──────────▼───────────┐
-                                                           │   Kubernetes Cluster  │
-                                                           └──────────────────────┘
+```mermaid
+flowchart LR
+    A["AI Client\n(Cursor, Claude,\nVS Code, etc.)"] <-->|"stdio (JSON-RPC 2.0)"| B["displace mcp serve\n\ncore engine"]
+    B --> C["Kubernetes Cluster"]
 ```
 
 The MCP server communicates over **stdin/stdout** using **JSON-RPC 2.0**. It runs as a local process launched by your AI client — no ports, no HTTP, no network exposure.
