@@ -2,7 +2,9 @@
 
 Welcome to the Displace CLI — a powerful infrastructure management tool that simplifies Kubernetes deployments across any cloud provider or bare metal environment.
 
-> **Current version: v2.0.0** — Dual-interface architecture (CLI + MCP server), build-from-source templates, official upstream container images.
+> **Project status:** Displace is no longer under active development, but it remains free to use. As of v3.0.0, there is no account, license key, or paid tier of any kind — every provider, template, and MCP tool is available to everyone.
+
+> **Current version: v3.0.0** — Dual-interface architecture (CLI + MCP server), build-from-source templates, official upstream container images.
 
 ## What is Displace?
 
@@ -17,18 +19,17 @@ Whether you're deploying to AWS, GCP, DigitalOcean, or running locally with k3d,
 
 - **Dual Interface**: Use the CLI directly or connect your AI assistant via the MCP server
 - **Multi-Cloud Support**: Deploy to AWS, GCP, DigitalOcean, or local k3d clusters with the same commands
-- **Local Development**: Free local Kubernetes clusters for development and testing
+- **Local Development**: Local Kubernetes clusters for development and testing
 - **Build-from-Source Templates**: WordPress template builds from official sources — no third-party images
 - **Robust Monitoring**: Built-in Prometheus, Grafana, and Alertmanager for complete observability
 - **Security First**: Cloudflare Tunnel integration, secrets management, and security best practices
 - **SRE Operations**: Rolling restarts, rollbacks, metrics, alerts, and runbooks built-in
-- **Tiered MCP Tools**: 18 tools across 4 license tiers, from free Community to Founder
+- **16 MCP Tools**: Every tool is available to every caller — nothing to unlock
 
 ## Core Commands
 
 The Displace CLI is organized into several main command groups:
 
-- **`displace auth`** - Authentication and API key management
 - **`displace provider`** - Cloud provider configuration and management
 - **`displace cluster`** - Kubernetes cluster lifecycle management
 - **`displace project`** - Application project deployment and management
@@ -70,14 +71,9 @@ Local development with Displace is **always free**. You can:
 
 For quick reference, see the [Quick Start Guide](Quick-Start).
 
-### Paid Plans for Cloud Deployments
+### Cloud Deployments
 
-For cloud provider access and advanced MCP tools, visit [displace.tech](https://displace.tech) to explore subscription tiers:
-
-- **Community** (Free) — Local clusters, all templates, 6 MCP tools
-- **Starter** ($29/mo per cluster) — One cloud provider, 12 MCP tools
-- **Professional** ($79/mo per cluster) — All providers, compliance tools, 16 MCP tools
-- **Founder** ($499/mo flat) — Unlimited clusters, HIPAA/FedRAMP compliance, 18 MCP tools
+Cloud provider access, every template, and all 16 MCP tools are free — there is no account or subscription. See [Cloud Providers](Cloud-Providers) to get started.
 
 ## Documentation Structure
 
@@ -118,7 +114,6 @@ For cloud provider access and advanced MCP tools, visit [displace.tech](https://
 - [Roadmap](Roadmap) - Planned features and CLI development
 
 ### Advanced Topics
-- [Authentication](Authentication) - API keys, subscription tiers, and login
 - [Monitoring](Monitoring) - Prometheus, Grafana, and Alertmanager
 - [Configuration](Configuration) - Project and user configuration options
 - [Security](Security) - Security best practices and hardening

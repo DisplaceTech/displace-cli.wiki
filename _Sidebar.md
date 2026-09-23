@@ -32,7 +32,6 @@
 
 ### Infrastructure
 - [Cloudflare Tunnel](Cloudflare-Tunnel)
-- [Authentication](Authentication)
 - [Monitoring](Monitoring)
 - [Configuration](Configuration)
 - [Security](Security)

@@ -121,38 +121,6 @@ kubectl rollout restart deployment/my-app -n my-namespace
 
 ---
 
-## API Key Security
-
-### Secure Storage
-
-Displace stores API keys in `~/.displace/auth.json` with restricted permissions:
-
-```bash
-# Check API key file permissions
-ls -la ~/.displace/auth.json
-# Should show: -rw------- (600)
-```
-
-### API Key Best Practices
-
-1. **Never share your API key**
-2. **Rotate keys periodically** via displace.tech dashboard
-3. **Use separate keys** for different environments
-4. **Revoke compromised keys** immediately
-
-```bash
-# Check current authentication
-displace auth status
-
-# Logout (removes stored key)
-displace auth logout
-
-# Login with new key
-displace auth login
-```
-
----
-
 ## Network Security
 
 ### Cloudflare Tunnel
@@ -608,11 +576,6 @@ kubectl create secret generic db-creds \
   --from-literal=password="$NEW_PASS" \
   --dry-run=client -o yaml | kubectl apply -f -
 kubectl rollout restart deployment/my-app
-
-# Revoke and regenerate API key
-displace auth logout
-# Generate new key in dashboard
-displace auth login
 ```
 
 ### If Cluster Is Compromised
@@ -627,7 +590,6 @@ displace auth login
 
 ## Related Documentation
 
-- [Authentication](Authentication) - API key management
 - [Cloudflare Tunnel](Cloudflare-Tunnel) - Secure ingress
 - [Monitoring](Monitoring) - Security monitoring
 - [Configuration](Configuration) - Secrets configuration

@@ -2,7 +2,7 @@
 
 This step-by-step guide walks you through setting up DigitalOcean to work with Displace. No prior cloud experience required.
 
-> **Subscription Required**: DigitalOcean provider access requires a paid Displace subscription. Local development is always free.
+> **Note**: All DigitalOcean provider features are free — there is no account or subscription required.
 
 ## Why DigitalOcean?
 

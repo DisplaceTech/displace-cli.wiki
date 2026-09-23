@@ -13,6 +13,30 @@ Each version entry includes:
 
 ---
 
+## [v3.0.0](https://github.com/DisplaceTech/displace-cli/releases/tag/v3.0.0)
+**Released:** September 2026
+
+### Why Upgrade?
+**Displace is no longer under active development**, but it remains free to use. This release removes licensing entirely: there is no account, license key, or paid tier of any kind. Every cloud provider, template, and MCP tool is now available to everyone. If you're on a 2.x install that was never logged in, this release is required to unlock cloud providers and paid templates locally.
+
+### Removed
+
+- **`displace auth`** — the `login`, `logout`, and `status` subcommands are gone. The CLI makes no license or entitlement checks and no longer contacts the Displace portal at all.
+- **License tier gating** — all 16 MCP tools are now returned by `tools/list` to every caller; the `displace_upgrade_info` tool is removed, since there's nothing left to upgrade to.
+- **Provider and template access restrictions** — every cloud provider and template works for everyone, with no lock-in.
+- Telemetry — the CLI no longer reports usage of any kind.
+- `displace config get/set server_url` — it only ever configured the license server.
+
+### If You're Upgrading from 2.x
+
+- Already logged in? Nothing else changes — just run `displace update`.
+- Never ran `displace auth login`? Your 2.x install may have silently blocked cloud providers and the wordpress/laravel templates. Run `displace update` to unlock them.
+- Any leftover `api_key`/`server_url` in `~/.displace/config.json`, and `~/.displace/entitlements.cache`, are unused and safe to delete.
+
+See the [CLI CHANGELOG](https://github.com/DisplaceTech/displace-cli) for the full entry.
+
+---
+
 ## [v2.0.0](https://github.com/DisplaceTech/displace-cli/releases/tag/v2.0.0)
 **Released:** March 2026
 
@@ -150,7 +174,7 @@ Adds Cloudflare Tunnel support for secure, zero-trust access to your clusters wi
 | Feature | Command | Documentation |
 |---------|---------|---------------|
 | **Cloudflare Tunnel** | `displace tunnel` commands | [Cloudflare Tunnel](Cloudflare-Tunnel) |
-| **Authentication** | `displace auth login` | [Authentication](Authentication) |
+| **Authentication** | `displace auth login` | Removed in v3.0.0 |
 
 ### Improvements
 - Improved install/update experience
@@ -263,8 +287,8 @@ AWS provider improvements. Upgrade if you're deploying to AWS EKS.
 #### Platform Features
 | Feature | Description | Documentation |
 |---------|-------------|---------------|
-| **API Authentication** | JWT-based auth | [Authentication](Authentication) |
-| **Entitlements** | License management | - |
+| **API Authentication** | JWT-based auth | Removed in v3.0.0 |
+| **Entitlements** | License management | Removed in v3.0.0 |
 | **Auto-Update** | Self-updating CLI | [Quick Start](Quick-Start#upgrade) |
 
 ---

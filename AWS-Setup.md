@@ -2,7 +2,7 @@
 
 This step-by-step guide walks you through setting up Amazon Web Services to work with Displace. No prior AWS experience required.
 
-> **Subscription Required**: AWS provider access requires a paid Displace subscription. Local development is always free.
+> **Note**: All AWS provider features are free — there is no account or subscription required.
 
 > **Note**: AWS provider currently uses the AWS CLI. Future versions may migrate to Terraform for infrastructure management.
 

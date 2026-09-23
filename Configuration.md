@@ -38,8 +38,6 @@ User-level configuration is stored in `~/.displace/` and applies to all projects
 ```
 ~/.displace/
 ├── config.json              # User settings and provider configs
-├── auth.json                # API key (encrypted)
-├── entitlements.json        # Cached subscription data
 ├── update_config.json       # Auto-update preferences
 ├── update_state.json        # Update check state
 ├── providers/               # Provider-specific credentials
@@ -538,6 +536,5 @@ make info
 ## Related Documentation
 
 - [Getting Started](Getting-Started) - Initial setup
-- [Authentication](Authentication) - API key configuration
 - [Cloud Providers](Cloud-Providers) - Provider configuration
 - [Templates](Templates) - Template variables

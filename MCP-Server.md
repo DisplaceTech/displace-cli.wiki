@@ -15,8 +15,9 @@ The MCP server communicates over **stdin/stdout** using **JSON-RPC 2.0**. It run
 ## Prerequisites
 
 - Displace CLI installed ([Getting Started](Getting-Started))
-- A Displace account with an API key (for tier-gated tools)
 - For deployment tools: a running Kubernetes cluster (`displace install` for local)
+
+No account or license key is required — every tool is available to everyone.
 
 ## Configuration
 
@@ -95,11 +96,9 @@ If `displace` is not on your `PATH`, use the full path to the binary:
 }
 ```
 
-## License Tiers and Available Tools
+## Available Tools
 
-The MCP server dynamically registers tools based on your license tier. Your AI client only sees the tools available at your tier level — there's nothing to configure.
-
-### Community (Free) — 6 tools
+All 16 tools are available to every caller — there is no license tier and nothing to unlock.
 
 | Tool | Description |
 |------|-------------|
@@ -108,38 +107,15 @@ The MCP server dynamically registers tools based on your license tier. Your AI c
 | `displace_deploy` | Deploy an application to a Kubernetes cluster with guardrail validation |
 | `displace_status` | Get current deployment status, pod health, and recent events |
 | `displace_logs` | Retrieve application logs from running pods |
-| `displace_upgrade_info` | Check for CLI updates and view available tier upgrades |
-
-### Starter ($29/mo per cluster) — 12 tools
-
-Everything in Community, plus:
-
-| Tool | Description |
-|------|-------------|
 | `displace_validate_production` | Run production readiness checks (security, reliability, best practices) |
 | `displace_diagnose` | Troubleshoot deployment issues with guided root cause analysis |
 | `displace_cost_analysis` | Analyze infrastructure costs and get optimization suggestions |
 | `displace_migration_safety` | Assess safety of database schema migrations before running them |
 | `displace_plan_upgrade` | Create upgrade plans with rollback strategies for K8s version bumps |
 | `displace_multi_cluster` | List and manage clusters across providers |
-
-### Professional ($79/mo per cluster) — 16 tools
-
-Everything in Starter, plus:
-
-| Tool | Description |
-|------|-------------|
 | `displace_audit_log` | Query the deployment audit trail for compliance and incident review |
-| `displace_approve_deploy` | Multi-party deployment approval workflow |
 | `displace_policy_check` | Evaluate deployments against organizational policies and naming conventions |
 | `displace_compliance_soc2` | SOC 2 compliance validation (trust services criteria) |
-
-### Founder ($499/mo flat) — 18 tools
-
-Everything in Professional, plus:
-
-| Tool | Description |
-|------|-------------|
 | `displace_compliance_hipaa` | HIPAA compliance validation for workloads handling PHI |
 | `displace_compliance_fedramp` | FedRAMP compliance validation (NIST 800-53 controls) |
 
@@ -154,12 +130,12 @@ displace mcp serve
 You should see output on stderr:
 
 ```
-Displace MCP server v2.0.0 (tier: Community)
+Displace MCP server v3.0.0
 Transport: stdio (JSON-RPC 2.0)
 Press Ctrl+C to stop.
 ```
 
-Press `Ctrl+C` to stop. The tier displayed depends on your logged-in account.
+Press `Ctrl+C` to stop.
 
 > **Note:** The server reads from stdin and writes to stdout. When run manually it will appear to hang — this is normal. It's waiting for JSON-RPC messages from the AI client. Use `Ctrl+C` to exit.
 
@@ -194,23 +170,9 @@ displace mcp serve 2>mcp-debug.log
 
 - Verify the MCP configuration file is saved and the client has been restarted
 - Check the command path — the AI client needs to find the `displace` binary
-- Check your tier: Community tier shows 6 tools, paid tiers show more
 - Look at the AI client's MCP server logs for connection errors
-
-### "tier: Community" when you have a paid subscription
-
-```bash
-# Verify you're logged in
-displace auth status
-
-# Re-authenticate if needed
-displace auth login
-```
-
-The MCP server resolves your tier from your locally cached credentials. If you recently subscribed or changed tiers, re-authenticate to refresh.
 
 ## Learn More
 
 - [Getting Started](Getting-Started) — Install Displace and set up your first cluster
-- [Authentication](Authentication) — Configure your Displace account
 - [Troubleshooting](Troubleshooting) — General troubleshooting guide

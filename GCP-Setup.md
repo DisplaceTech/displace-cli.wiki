@@ -2,7 +2,7 @@
 
 This step-by-step guide walks you through setting up Google Cloud Platform to work with Displace. No prior GCP experience required.
 
-> **Subscription Required**: GCP provider access requires a paid Displace subscription. Local development is always free.
+> **Note**: All GCP provider features are free — there is no account or subscription required.
 
 ## What You'll Need
 

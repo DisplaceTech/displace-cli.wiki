@@ -1,5 +1,7 @@
 # Displace CLI Roadmap
 
+> **Project status:** Displace is no longer under active development as of v3.0.0. The sections below are kept for historical reference; no further roadmap items are planned.
+
 This page outlines the development status and planned features for the Displace CLI. Features are prioritized based on user feedback and development goals.
 
 > **Current Version**: v2.0.0 (March 2026)
@@ -133,7 +135,6 @@ The following commands are planned for future releases.
 | **Cloudflare Tunnel** | Zero-trust secure access | [Cloudflare Tunnel](Cloudflare-Tunnel) |
 | **Monitoring Stack** | Prometheus, Grafana, Alertmanager | [Monitoring](Monitoring) |
 | **Container Registry** | In-cluster image storage | [Container Registry](Container-Registry) |
-| **Authentication** | API keys and subscription tiers | [Authentication](Authentication) |
 
 ### Planned Enhancements
 

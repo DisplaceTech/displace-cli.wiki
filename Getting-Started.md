@@ -599,9 +599,6 @@ displace project init laravel
 Ready for production? Configure a cloud provider:
 
 ```bash
-# Authenticate with Displace (required for cloud providers)
-displace auth login
-
 # Configure AWS
 displace provider aws configure
 

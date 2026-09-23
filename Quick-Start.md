@@ -136,41 +136,14 @@ kubectl port-forward -n monitoring svc/grafana 3000:80
 
 Visit http://grafana.local.displace.tech:3000 (admin/admin) to view metrics and logs.
 
-## Authentication (Optional for Community Local Use)
+## Cloud Provider Setup
 
-For cloud deployments and advanced features, authenticate with your Displace account:
+Cloud provider access is free — no account or subscription required.
 
-```bash
-# Login with your API key
-displace auth login
-
-# Check subscription status and tier
-displace auth status
-```
-
-### Subscription Tier Features
-
-| Feature | Community (Free) | Starter ($29/mo per cluster) | Professional ($79/mo per cluster) | Founder ($499/mo flat) |
-|---------|------------------|------------------------------|-----------------------------------|-------------------------|
-| **Local Development** | ✅ Full | ✅ Full | ✅ Full | ✅ Full |
-| **Cloud providers** | ❌ No | ✅ Limited* | ✅ Multiple | ✅ Unlimited |
-| **Templates** | ✅ All | ✅ All | ✅ All | ✅ All |
-| **Team Features** | ❌ No | ❌ No | ✅ Yes | ✅ Yes |
-| **Support** | Community | Community | Email/Chat | Priority |
-
-*\* Starter is locked to the first cloud provider you use.*
-
-Visit [displace.tech](https://displace.tech) to create an account and choose your subscription tier.
-
-## Cloud Provider Setup (Requires Subscription)
-
-### AWS Example (Starter+ Required)
+### AWS Example
 
 ```bash
-# Authenticate with Displace first
-displace auth login
-
-# Configure AWS provider (requires paid subscription)
+# Configure AWS provider
 displace provider aws configure
 # Follow prompts for region and AWS profile
 
@@ -697,7 +670,6 @@ Description: Production-ready WordPress deployment with MariaDB
 
 Version:     27.0.0
 Source:      github.com/DisplaceTech/displace-template-wordpress
-Tier:        Community (Free)
 
 Components:
   - WordPress 6.9.4 (PHP 8.3)

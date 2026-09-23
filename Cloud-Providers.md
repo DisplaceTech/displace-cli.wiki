@@ -2,7 +2,7 @@
 
 Cloud providers enable you to deploy and manage Kubernetes clusters in production environments across multiple cloud platforms. Displace abstracts the complexity of each cloud provider while giving you the flexibility to leverage their unique features.
 
-> **Note**: Cloud provider features require a paid plan. Visit [displace.tech](https://displace.tech) for subscription options. Local development is always free.
+> **Note**: All cloud provider features are free — there is no account or subscription required.
 
 ## Setup Guides
 
@@ -48,7 +48,6 @@ Amazon Web Services (AWS) integration provides production-ready EKS clusters wit
 - **AWS Account**: Active AWS account with appropriate permissions
 - **AWS CLI**: Configured with access keys or IAM roles
 - **IAM Permissions**: Required permissions for EKS, VPC, EC2, and related services
-- **Displace Subscription**: Required for AWS provider features
 
 ### AWS IAM Permissions
 
@@ -379,7 +378,6 @@ Google Cloud Platform (GCP) integration provides production-ready GKE clusters w
 - **GCP Account**: Google Cloud account with billing enabled
 - **Service Account**: Service account with appropriate IAM roles
 - **Service Account Key**: JSON key file for authentication
-- **Displace Subscription**: Required for GCP provider features
 
 ### GCP IAM Roles
 
@@ -472,7 +470,6 @@ DigitalOcean is the **simplest cloud provider** to get started with. Just one AP
 
 - **DigitalOcean Account**: Free to create at [digitalocean.com](https://digitalocean.com)
 - **API Token**: One token with Full Access scope
-- **Displace Subscription**: Required for DigitalOcean provider features
 
 ### Quick Start
 
@@ -535,16 +532,6 @@ displace provider aws configure
 displace provider aws audit    # Check AWS configuration
 displace provider aws edit     # Edit AWS configuration
 displace provider aws policy   # Show required IAM policy
-```
-
-### Authentication and Subscription Management
-
-```bash
-# Login to Displace for provider access
-displace auth login
-
-# Check subscription status and tier
-displace auth status
 ```
 
 ## Multi-Cloud Deployments
